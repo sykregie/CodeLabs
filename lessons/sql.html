@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SQL Lessons | CodeLabs</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <a href="/" class="logo">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z" fill="#6A1B9A"/>
+          <path d="M12 7C9.24 7 7 9.24 7 12C7 14.76 9.24 17 12 17C14.76 17 17 14.76 17 12C17 9.24 14.76 7 12 7ZM12 15C10.34 15 9 13.66 9 12C9 10.34 10.34 9 12 9C13.66 9 15 10.34 15 12C15 13.66 13.66 15 12 15Z" fill="#9C4DFF"/>
+        </svg>
+        CodeLabs
+      </a>
+      <nav class="nav">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="html.html">HTML</a></li>
+          <li><a href="css.html">CSS</a></li>
+          <li><a href="js.html">JavaScript</a></li>
+          <li><a href="python.html">Python</a></li>
+          <li><a href="java.html">Java</a></li>
+          <li><a href="php.html">PHP</a></li>
+          <li><a href="sql.html" class="active">SQL</a></li>
+          <li><a href="react.html">React</a></li>
+          <li><a href="node.html">Node.js</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="breadcrumb">
+    <div class="container">
+      <a href="/">Home</a> / <span>SQL</span>
+    </div>
+  </section>
+
+  <main class="lesson-container">
+    <div class="container">
+
+      <div class="sidebar">
+        <h3>SQL Lessons</h3>
+        <ul class="lesson-list">
+          <li><a href="#intro">Introduction to SQL</a></li>
+          <li><a href="#databases">Databases and Tables</a></li>
+          <li><a href="#create">CREATE TABLE</a></li>
+          <li><a href="#datatypes">Data Types</a></li>
+          <li><a href="#insert">INSERT INTO</a></li>
+          <li><a href="#select">SELECT Statement</a></li>
+          <li><a href="#where">WHERE Clause</a></li>
+          <li><a href="#andor">AND, OR, NOT</a></li>
+          <li><a href="#like">LIKE Operator</a></li>
+          <li><a href="#in">IN Operator</a></li>
+          <li><a href="#between">BETWEEN</a></li>
+          <li><a href="#order">ORDER BY</a></li>
+          <li><a href="#limit">LIMIT and OFFSET</a></li>
+          <li><a href="#count">COUNT Function</a></li>
+          <li><a href="#sumavg">SUM and AVG Functions</a></li>
+          <li><a href="#minmax">MIN and MAX Functions</a></li>
+          <li><a href="#groupby">GROUP BY</a></li>
+          <li><a href="#having">HAVING Clause</a></li>
+          <li><a href="#joins">JOINs (INNER, LEFT, RIGHT)</a></li>
+          <li><a href="#selfjoin">Self Join</a></li>
+          <li><a href="#subqueries">Subqueries</a></li>
+          <li><a href="#union">UNION and UNION ALL</a></li>
+          <li><a href="#aliases">Aliases</a></li>
+          <li><a href="#update">UPDATE Statement</a></li>
+          <li><a href="#delete">DELETE Statement</a></li>
+          <li><a href="#constraints">Constraints (PK, FK, NOT NULL, UNIQUE)</a></li>
+          <li><a href="#indexes">Indexes</a></li>
+          <li><a href="#transactions">Transactions</a></li>
+          <li><a href="#views">Views</a></li>
+          <li><a href="#summary">Summary & Best Practices</a></li>
+        </ul>
+      </div>
+
+      <div class="content">
+
+        <section id="intro">
+          <h2>Introduction to SQL</h2>
+          <p>SQL (Structured Query Language) is the standard language for managing relational databases.</p>
+          <p>Used to query, insert, update, delete, and manage data in systems like MySQL, PostgreSQL, SQLite, SQL Server.</p>
+        </section>
+
+        <section id="databases">
+          <h2>Databases and Tables</h2>
+          <p>A database contains one or more tables. Each table has rows (records) and columns (fields).</p>
+          <pre><code>-- Create database
+CREATE DATABASE codelabs;
+
+-- Use database
+USE codelabs;
+
+-- Create table
+CREATE TABLE users (
+  id INT,
+  name VARCHAR(50),
+  email VARCHAR(100)
+);</code></pre>
+        </section>
+
+        <section id="create">
+          <h2>CREATE TABLE</h2>
+          <pre><code>CREATE TABLE products (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  name VARCHAR(100) NOT NULL,
+  price DECIMAL(10,2),
+  category VARCHAR(50),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);</code></pre>
+          <p>Define column names, data types, and constraints.</p>
+        </section>
+
+        <section id="datatypes">
+          <h2>Data Types</h2>
+          <ul>
+            <li><code>INT</code> — integer</li>
+            <li><code>VARCHAR(n)</code> — variable-length string</li>
+            <li><code>TEXT</code> — large text</li>
+            <li><code>DECIMAL(p,s)</code> — precise decimal (e.g., money)</li>
+            <li><code>DATE</code>, <code>DATETIME</code></li>
+            <li><code>BOOLEAN</code> — TRUE/FALSE</li>
+            <li><code>BLOB</code> — binary data</li>
+          </ul>
+        </section>
+
+        <section id="insert">
+          <h2>INSERT INTO</h2>
+          <pre><code>INSERT INTO users (name, email) VALUES 
+('Alice', 'alice@example.com'),
+('Bob', 'bob@example.com'),
+('Charlie', 'charlie@example.com');</code></pre>
+          <p>Insert multiple rows at once.</p>
+        </section>
+
+        <section id="select">
+          <h2>SELECT Statement</h2>
+          <pre><code>SELECT name, email FROM users;
+
+SELECT * FROM users; -- All columns
+
+SELECT DISTINCT category FROM products; -- Unique values</code></pre>
+        </section>
+
+        <section id="where">
+          <h2>WHERE Clause</h2>
+          <pre><code>SELECT * FROM users WHERE age >= 18;
+
+SELECT * FROM products WHERE price > 100;</code></pre>
+        </section>
+
+        <section id="andor">
+          <h2>AND, OR, NOT</h2>
+          <pre><code>SELECT * FROM users 
+WHERE age >= 18 AND city = 'Paris';
+
+SELECT * FROM users 
+WHERE city = 'NYC' OR city = 'London';
+
+SELECT * FROM users 
+WHERE NOT age < 18;</code></pre>
+        </section>
+
+        <section id="like">
+          <h2>LIKE Operator</h2>
+          <p>Pattern matching with wildcards.</p>
+          <pre><code>SELECT * FROM users WHERE name LIKE 'A%';     -- Starts with A
+SELECT * FROM users WHERE name LIKE '%e';     -- Ends with e
+SELECT * FROM users WHERE name LIKE '%li%';   -- Contains 'li'</code></pre>
+        </section>
+
+        <section id="in">
+          <h2>IN Operator</h2>
+          <pre><code>SELECT * FROM users 
+WHERE city IN ('Paris', 'London', 'Tokyo');
+
+-- Equivalent to:
+WHERE city = 'Paris' OR city = 'London' OR city = 'Tokyo'</code></pre>
+        </section>
+
+        <section id="between">
+          <h2>BETWEEN</h2>
+          <pre><code>SELECT * FROM products 
+WHERE price BETWEEN 50 AND 100;
+
+-- Same as:
+WHERE price >= 50 AND price <= 100</code></pre>
+        </section>
+
+        <section id="order">
+          <h2>ORDER BY</h2>
+          <pre><code>SELECT * FROM users ORDER BY name ASC;
+SELECT * FROM users ORDER BY age DESC, name ASC;</code></pre>
+        </section>
+
+        <section id="limit">
+          <h2>LIMIT and OFFSET</h2>
+          <pre><code>SELECT * FROM users LIMIT 5;           -- First 5 rows
+SELECT * FROM users LIMIT 5 OFFSET 5;    -- Rows 6–10</code></pre>
+          <p>Useful for pagination.</p>
+        </section>
+
+        <section id="count">
+          <h2>COUNT Function</h2>
+          <pre><code>SELECT COUNT(*) FROM users;           -- Total rows
+SELECT COUNT(email) FROM users;         -- Non-null emails
+SELECT COUNT(DISTINCT city) FROM users; -- Unique cities</code></pre>
+        </section>
+
+        <section id="sumavg">
+          <h2>SUM and AVG Functions</h2>
+          <pre><code>SELECT SUM(price) AS total_sales FROM products;
+SELECT AVG(age) AS avg_age FROM users;</code></pre>
+        </section>
+
+        <section id="minmax">
+          <h2>MIN and MAX Functions</h2>
+          <pre><code>SELECT MIN(price) FROM products;
+SELECT MAX(created_at) FROM users;</code></pre>
+        </section>
+
+        <section id="groupby">
+          <h2>GROUP BY</h2>
+          <p>Groups rows with same values into summary rows.</p>
+          <pre><code>SELECT category, COUNT(*) AS count 
+FROM products 
+GROUP BY category;
+
+SELECT city, AVG(age) AS avg_age 
+FROM users 
+GROUP BY city;</code></pre>
+        </section>
+
+        <section id="having">
+          <h2>HAVING Clause</h2>
+          <p>Filters groups after GROUP BY (use instead of WHERE for aggregates).</p>
+          <pre><code>SELECT category, COUNT(*) AS count 
+FROM products 
+GROUP BY category 
+HAVING count > 2;</code></pre>
+        </section>
+
+        <section id="joins">
+          <h2>JOINs (INNER, LEFT, RIGHT)</h2>
+          <pre><code>-- INNER JOIN: only matching records
+SELECT u.name, o.order_date 
+FROM users u
+INNER JOIN orders o ON u.id = o.user_id;
+
+-- LEFT JOIN: all from left, matched from right
+SELECT u.name, o.order_date 
+FROM users u
+LEFT JOIN orders o ON u.id = o.user_id;
+
+-- RIGHT JOIN: all from right, matched from left
+SELECT u.name, o.order_date 
+FROM users u
+RIGHT JOIN orders o ON u.id = o.user_id;</code></pre>
+        </section>
+
+        <section id="selfjoin">
+          <h2>Self Join</h2>
+          <p>Join a table to itself — useful for hierarchical data.</p>
+          <pre><code>SELECT e1.name AS employee, e2.name AS manager
+FROM employees e1
+JOIN employees e2 ON e1.manager_id = e2.id;</code></pre>
+        </section>
+
+        <section id="subqueries">
+          <h2>Subqueries</h2>
+          <p>A query inside another query.</p>
+          <pre><code>SELECT name FROM users 
+WHERE id IN (
+    SELECT user_id FROM orders 
+    WHERE total > 100
+);
+
+SELECT name, salary FROM employees 
+WHERE salary > (
+    SELECT AVG(salary) FROM employees
+);</code></pre>
+        </section>
+
+        <section id="union">
+          <h2>UNION and UNION ALL</h2>
+          <p>Combine results from two queries.</p>
+          <pre><code>SELECT name FROM customers
+UNION
+SELECT name FROM suppliers;
+
+-- UNION ALL includes duplicates
+SELECT name FROM customers
+UNION ALL
+SELECT name FROM suppliers;</code></pre>
+        </section>
+
+        <section id="aliases">
+          <h2>Aliases</h2>
+          <p>Give temporary names to tables or columns.</p>
+          <pre><code>SELECT u.name AS username, o.total AS order_amount
+FROM users u
+JOIN orders o ON u.id = o.user_id;
+
+-- Table alias
+SELECT * FROM users u WHERE u.age > 25;</code></pre>
+        </section>
+
+        <section id="update">
+          <h2>UPDATE Statement</h2>
+          <pre><code>UPDATE users 
+SET email = 'newemail@example.com' 
+WHERE id = 1;
+
+-- Multiple columns
+UPDATE users 
+SET name = 'Alice Smith', city = 'Berlin' 
+WHERE id = 1;</code></pre>
+        </section>
+
+        <section id="delete">
+          <h2>DELETE Statement</h2>
+          <pre><code>DELETE FROM users WHERE id = 1;
+
+-- Be careful — without WHERE deletes ALL rows!
+DELETE FROM users; -- ❌ Dangerous!</code></pre>
+        </section>
+
+        <section id="constraints">
+          <h2>Constraints</h2>
+          <ul>
+            <li><code>PRIMARY KEY</code> — unique identifier</li>
+            <li><code>FOREIGN KEY</code> — links to another table</li>
+            <li><code>NOT NULL</code> — value required</li>
+            <li><code>UNIQUE</code> — no duplicates</li>
+            <li><code>CHECK</code> — condition must be true</li>
+          </ul>
+          <pre><code>CREATE TABLE students (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  email VARCHAR(100) UNIQUE NOT NULL,
+  age INT CHECK (age >= 18)
+);</code></pre>
+        </section>
+
+        <section id="indexes">
+          <h2>Indexes</h2>
+          <p>Improve search performance on large tables.</p>
+          <pre><code>CREATE INDEX idx_email ON users(email);
+
+-- Drop index
+DROP INDEX idx_email ON users;</code></pre>
+          <p>Index columns used frequently in WHERE, JOIN, ORDER BY.</p>
+        </section>
+
+        <section id="transactions">
+          <h2>Transactions</h2>
+          <p>Group multiple operations into a single unit — all succeed or all fail.</p>
+          <pre><code>BEGIN TRANSACTION;
+
+UPDATE accounts SET balance = balance - 100 WHERE id = 1;
+UPDATE accounts SET balance = balance + 100 WHERE id = 2;
+
+COMMIT; -- Save changes
+-- ROLLBACK; -- Undo changes</code></pre>
+          <p>Essential for financial or critical data operations.</p>
+        </section>
+
+        <section id="views">
+          <h2>Views</h2>
+          <p>Virtual tables based on a query — simplify complex queries.</p>
+          <pre><code>CREATE VIEW active_users AS
+SELECT id, name, email FROM users WHERE status = 'active';
+
+-- Now query like a real table
+SELECT * FROM active_users;</code></pre>
+        </section>
+
+        <section id="summary">
+          <h2>Summary & Best Practices</h2>
+          <ul>
+            <li>Always use <code>WHERE</code> with <code>UPDATE</code> and <code>DELETE</code>.</li>
+            <li>Use prepared statements in applications to prevent SQL injection.</li>
+            <li>Index foreign keys and frequently queried columns.</li>
+            <li>Use meaningful table and column names.</li>
+            <li>Normalize your schema (avoid redundancy).</li>
+            <li>Use transactions for multi-step operations.</li>
+            <li>Test queries on sample data first.</li>
+            <li>Document your schema with comments.</li>
+            <li>Backup your database regularly.</li>
+          </ul>
+          <p>SQL is foundational — master it to work with any database system.</p>
+        </section>
+
+        <!-- Try It Yourself Sandbox -->
+        <section id="try-it">
+          <h2>Try It Yourself</h2>
+          <p>Edit the code below and click "Run" to see the result:</p>
+          <p><strong>Note:</strong> SQL requires a database server like MySQL, PostgreSQL, or SQLite. Install one locally or use free online tools like <a href="https://www.db-fiddle.com/" target="_blank">db-fiddle</a> or <a href="https://sqlfiddle.com/" target="_blank">SQLFiddle</a> to run queries.</p>
+          <div class="sandbox">
+            <textarea id="code-input" spellcheck="false">-- Sample data
+CREATE TABLE products (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  name VARCHAR(100),
+  price DECIMAL(10,2)
+);
+
+INSERT INTO products (name, price) VALUES
+('Laptop', 999.99),
+('Phone', 699.99),
+('Tablet', 399.99);
+
+-- Query
+SELECT name, price FROM products WHERE price > 500 ORDER BY price DESC;</textarea>
+            <button id="run-btn">Run Code</button>
+            <div id="output"></div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+   <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 CodeLabs. All lessons are free. No ads. No tracking.</p>
+      <a href="https://www.facebook.com/regie.flores.31521" target="_blank" class="developer">
+      <p>Developed by Regie Flores</p>
+      </a>
+    </div>
+  </footer>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>

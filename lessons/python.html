@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Python Lessons | CodeLabs</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <a href="/" class="logo">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z" fill="#6A1B9A"/>
+          <path d="M12 7C9.24 7 7 9.24 7 12C7 14.76 9.24 17 12 17C14.76 17 17 14.76 17 12C17 9.24 14.76 7 12 7ZM12 15C10.34 15 9 13.66 9 12C9 10.34 10.34 9 12 9C13.66 9 15 10.34 15 12C15 13.66 13.66 15 12 15Z" fill="#9C4DFF"/>
+        </svg>
+        CodeLabs
+      </a>
+      <nav class="nav">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="html.html">HTML</a></li>
+          <li><a href="css.html">CSS</a></li>
+          <li><a href="js.html">JavaScript</a></li>
+          <li><a href="python.html" class="active">Python</a></li>
+          <li><a href="java.html">Java</a></li>
+          <li><a href="php.html">PHP</a></li>
+          <li><a href="sql.html">SQL</a></li>
+          <li><a href="react.html">React</a></li>
+          <li><a href="node.html">Node.js</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="breadcrumb">
+    <div class="container">
+      <a href="/">Home</a> / <span>Python</span>
+    </div>
+  </section>
+
+  <main class="lesson-container">
+    <div class="container">
+
+      <div class="sidebar">
+        <h3>Python Lessons</h3>
+        <ul class="lesson-list">
+          <li><a href="#intro">Introduction to Python</a></li>
+          <li><a href="#syntax">Python Syntax</a></li>
+          <li><a href="#variables">Variables and Data Types</a></li>
+          <li><a href="#strings">Strings</a></li>
+          <li><a href="#numbers">Numbers</a></li>
+          <li><a href="#booleans">Booleans</a></li>
+          <li><a href="#operators">Operators</a></li>
+          <li><a href="#conditionals">Conditionals (if/elif/else)</a></li>
+          <li><a href="#loops">Loops (for, while)</a></li>
+          <li><a href="#lists">Lists</a></li>
+          <li><a href="#tuples">Tuples</a></li>
+          <li><a href="#dictionaries">Dictionaries</a></li>
+          <li><a href="#sets">Sets</a></li>
+          <li><a href="#functions">Functions</a></li>
+          <li><a href="#parameters">Parameters and Arguments</a></li>
+          <li><a href="#return">Return Values</a></li>
+          <li><a href="#scope">Scope and Global Variables</a></li>
+          <li><a href="#lambda">Lambda Functions</a></li>
+          <li><a href="#modules">Modules and Import</a></li>
+          <li><a href="#files">Reading and Writing Files</a></li>
+          <li><a href="#exceptions">Exception Handling</a></li>
+          <li><a href="#classes">Classes and Objects</a></li>
+          <li><a href="#init">__init__ Method</a></li>
+          <li><a href="#inheritance">Inheritance</a></li>
+          <li><a href="#polymorphism">Polymorphism</a></li>
+          <li><a href="#encapsulation">Encapsulation</a></li>
+          <li><a href="#decorators">Decorators</a></li>
+          <li><a href="#generators">Generators</a></li>
+          <li><a href="#listcomps">List Comprehensions</a></li>
+          <li><a href="#summary">Summary & Best Practices</a></li>
+        </ul>
+      </div>
+
+      <div class="content">
+
+        <section id="intro">
+          <h2>Introduction to Python</h2>
+          <p>Python is a high-level, interpreted programming language known for its simplicity and readability.</p>
+          <p>It’s widely used in web development, data science, automation, AI, and more.</p>
+          <p>Python uses indentation (spaces) instead of braces to define code blocks.</p>
+        </section>
+
+        <section id="syntax">
+          <h2>Python Syntax</h2>
+          <pre><code># This is a comment
+print("Hello, CodeLabs!")
+
+# Indentation matters
+if True:
+    print("Indented line")
+print("Not indented")</code></pre>
+          <p>No semicolons needed. Lines end at newline.</p>
+        </section>
+
+        <section id="variables">
+          <h2>Variables and Data Types</h2>
+          <pre><code>name = "Alice"
+age = 25
+height = 5.7
+is_student = True</code></pre>
+          <p>Dynamic typing — no need to declare type.</p>
+          <p>Common types: <code>str</code>, <code>int</code>, <code>float</code>, <code>bool</code>.</p>
+        </section>
+
+        <section id="strings">
+          <h2>Strings</h2>
+          <pre><code>text = "Hello World"
+print(len(text))              # 11
+print(text.upper())           # HELLO WORLD
+print(text[0])                # H
+print(text[0:5])              # Hello
+print("World" in text)        # True</code></pre>
+          <p>Strings are immutable.</p>
+        </section>
+
+        <section id="numbers">
+          <h2>Numbers</h2>
+          <pre><code>a = 10
+b = 3
+print(a + b)   # 13
+print(a / b)   # 3.333...
+print(a // b)  # 3 (floor division)
+print(a % b)   # 1 (modulo)
+print(a ** b)  # 1000 (power)</code></pre>
+        </section>
+
+        <section id="booleans">
+          <h2>Booleans</h2>
+          <pre><code>print(True and False)   # False
+print(True or False)    # True
+print(not True)         # False
+
+# Truthiness
+print(bool(0))          # False
+print(bool("hello"))    # True
+print(bool([]))         # False</code></pre>
+        </section>
+
+        <section id="operators">
+          <h2>Operators</h2>
+          <ul>
+            <li><code>==</code> — equal</li>
+            <li><code>!=</code> — not equal</li>
+            <li><code><</code>, <code>></code>, <code><=</code>, <code>>=</code></li>
+            <li><code>in</code> — membership</li>
+            <li><code>is</code> — identity check</li>
+          </ul>
+          <pre><code>x = [1, 2]
+y = [1, 2]
+print(x == y)  # True (same values)
+print(x is y)  # False (different objects)</code></pre>
+        </section>
+
+        <section id="conditionals">
+          <h2>Conditionals (if/elif/else)</h2>
+          <pre><code>score = 85
+
+if score >= 90:
+    grade = "A"
+elif score >= 80:
+    grade = "B"
+else:
+    grade = "C"
+
+print(f"Grade: {grade}")</code></pre>
+        </section>
+
+        <section id="loops">
+          <h2>Loops (for, while)</h2>
+          <pre><code># for loop
+for i in range(5):
+    print(i)
+
+# while loop
+count = 0
+while count < 3:
+    print(count)
+    count += 1
+
+# for over list
+fruits = ["apple", "banana"]
+for fruit in fruits:
+    print(fruit)</code></pre>
+        </section>
+
+        <section id="lists">
+          <h2>Lists</h2>
+          <pre><code>fruits = ["apple", "banana", "cherry"]
+fruits.append("orange")
+fruits.insert(1, "kiwi")
+fruits.remove("banana")
+print(fruits[0])     # apple
+print(len(fruits))   # 3</code></pre>
+          <p>Lists are ordered, mutable, and allow duplicates.</p>
+        </section>
+
+        <section id="tuples">
+          <h2>Tuples</h2>
+          <pre><code>coordinates = (10, 20)
+x, y = coordinates  # unpacking
+print(x)  # 10
+
+# Tuples are immutable
+# coordinates[0] = 5  # ❌ Error</code></pre>
+          <p>Used for fixed collections — faster than lists.</p>
+        </section>
+
+        <section id="dictionaries">
+          <h2>Dictionaries</h2>
+          <pre><code>person = {
+  "name": "Alice",
+  "age": 25,
+  "city": "Paris"
+}
+
+print(person["name"])       # Alice
+person["email"] = "alice@example.com"
+print(person.keys())        # dict_keys(['name', 'age', 'city'])
+print(person.values())      # dict_values(['Alice', 25, 'Paris'])</code></pre>
+          <p>Key-value pairs — unordered (before Python 3.7), now ordered.</p>
+        </section>
+
+        <section id="sets">
+          <h2>Sets</h2>
+          <pre><code>colors = {"red", "green", "blue"}
+colors.add("yellow")
+colors.discard("green")
+
+print(colors)  # {'red', 'blue', 'yellow'}
+
+# Set operations
+a = {1, 2, 3}
+b = {3, 4, 5}
+print(a | b)   # Union: {1, 2, 3, 4, 5}
+print(a & b)   # Intersection: {3}</code></pre>
+          <p>Sets contain unique items — no duplicates.</p>
+        </section>
+
+        <section id="functions">
+          <h2>Functions</h2>
+          <pre><code>def greet(name):
+    return "Hello, " + name + "!"
+
+print(greet("Bob"))  # Hello, Bob!</code></pre>
+          <p>Define with <code>def</code>. No return type required.</p>
+        </section>
+
+        <section id="parameters">
+          <h2>Parameters and Arguments</h2>
+          <pre><code>def add(a, b):
+    return a + b
+
+result = add(5, 3)  # Positional arguments
+
+# Keyword arguments
+result = add(b=3, a=5)</code></pre>
+        </section>
+
+        <section id="return">
+          <h2>Return Values</h2>
+          <p>Functions return <code>None</code> by default if no <code>return</code> statement.</p>
+          <pre><code>def no_return():
+    print("No return value")
+
+result = no_return()
+print(result)  # None</code></pre>
+        </section>
+
+        <section id="scope">
+          <h2>Scope and Global Variables</h2>
+          <pre><code>x = 10  # global
+
+def func():
+    global x
+    x = 20  # modifies global x
+
+func()
+print(x)  # 20</code></pre>
+          <p>Local variables exist only inside functions.</p>
+        </section>
+
+        <section id="lambda">
+          <h2>Lambda Functions</h2>
+          <p>Small anonymous functions.</p>
+          <pre><code>square = lambda x: x * x
+print(square(5))  # 25
+
+# Used with map/filter
+nums = [1, 2, 3]
+squares = list(map(lambda x: x**2, nums))
+print(squares)  # [1, 4, 9]</code></pre>
+        </section>
+
+        <section id="modules">
+          <h2>Modules and Import</h2>
+          <pre><code># math.py
+def add(a, b):
+    return a + b
+
+# main.py
+import math
+print(math.add(5, 3))
+
+# Or import specific function
+from math import add
+print(add(5, 3))</code></pre>
+          <p>Save code in <code>.py</code> files to reuse.</p>
+        </section>
+
+        <section id="files">
+          <h2>Reading and Writing Files</h2>
+          <pre><code># Reading
+with open("file.txt", "r") as f:
+    content = f.read()
+
+# Writing
+with open("file.txt", "w") as f:
+    f.write("Hello from Python!")
+
+# Appending
+with open("file.txt", "a") as f:
+    f.write("\nNew line")</code></pre>
+          <p>Use <code>with</code> to auto-close files.</p>
+        </section>
+
+        <section id="exceptions">
+          <h2>Exception Handling</h2>
+          <pre><code>try:
+    num = int(input("Enter a number: "))
+    result = 10 / num
+    print(result)
+except ZeroDivisionError:
+    print("Cannot divide by zero!")
+except ValueError:
+    print("Invalid input!")
+except Exception as e:
+    print(f"Unexpected error: {e}")
+finally:
+    print("Execution complete.")</code></pre>
+        </section>
+
+        <section id="classes">
+          <h2>Classes and Objects</h2>
+          <pre><code>class Dog:
+    def __init__(self, name):
+        self.name = name
+
+    def bark(self):
+        return "Woof!"
+
+my_dog = Dog("Rex")
+print(my_dog.bark())  # Woof!</code></pre>
+          <p>Classes define blueprints for objects.</p>
+        </section>
+
+        <section id="init">
+          <h2>__init__ Method</h2>
+          <p>The constructor — called automatically when a new object is created.</p>
+          <pre><code>class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+p = Person("Alice", 25)
+print(p.name)  # Alice</code></pre>
+        </section>
+
+        <section id="inheritance">
+          <h2>Inheritance</h2>
+          <pre><code>class Animal:
+    def speak(self):
+        pass
+
+class Dog(Animal):
+    def speak(self):
+        return "Woof!"
+
+class Cat(Animal):
+    def speak(self):
+        return "Meow!"
+
+animals = [Dog(), Cat()]
+for animal in animals:
+    print(animal.speak())</code></pre>
+        </section>
+
+        <section id="polymorphism">
+          <h2>Polymorphism</h2>
+          <p>Same interface, different implementations — shown above with <code>speak()</code>.</p>
+          <p>Allows you to treat objects uniformly.</p>
+        </section>
+
+        <section id="encapsulation">
+          <h2>Encapsulation</h2>
+          <p>Hide internal state — use private attributes with underscore prefix.</p>
+          <pre><code>class BankAccount:
+    def __init__(self, balance):
+        self.__balance = balance  # private
+
+    def deposit(self, amount):
+        self.__balance += amount
+
+    def get_balance(self):
+        return self.__balance
+
+acc = BankAccount(100)
+print(acc.get_balance())  # 100
+# print(acc.__balance)  # ❌ AttributeError</code></pre>
+        </section>
+
+        <section id="decorators">
+          <h2>Decorators</h2>
+          <p>Modify or enhance functions without changing their code.</p>
+          <pre><code>def log_calls(func):
+    def wrapper(*args, **kwargs):
+        print(f"Calling {func.__name__}")
+        return func(*args, **kwargs)
+    return wrapper
+
+@log_calls
+def greet(name):
+    return f"Hello, {name}"
+
+greet("Alice")  # Output: Calling greet\nHello, Alice</code></pre>
+        </section>
+
+        <section id="generators">
+          <h2>Generators</h2>
+          <p>Lazy evaluation — generate values on-demand.</p>
+          <pre><code>def countdown(n):
+    while n > 0:
+        yield n
+        n -= 1
+
+for num in countdown(3):
+    print(num)  # 3, 2, 1</code></pre>
+          <p>Memory efficient for large datasets.</p>
+        </section>
+
+        <section id="listcomps">
+          <h2>List Comprehensions</h2>
+          <p>Concise way to create lists.</p>
+          <pre><code>squares = [x**2 for x in range(5)]
+print(squares)  # [0, 1, 4, 9, 16]
+
+evens = [x for x in range(10) if x % 2 == 0]
+print(evens)    # [0, 2, 4, 6, 8]</code></pre>
+        </section>
+
+        <section id="summary">
+          <h2>Summary & Best Practices</h2>
+          <ul>
+            <li>Use meaningful variable names (snake_case).</li>
+            <li>Indent with 4 spaces — never tabs.</li>
+            <li>Write docstrings for functions and classes.</li>
+            <li>Use <code>with</code> for file handling.</li>
+            <li>Prefer list comprehensions over loops where readable.</li>
+            <li>Use virtual environments: <code>python -m venv venv</code></li>
+            <li>Install packages with <code>pip install package_name</code></li>
+            <li>Follow PEP 8 style guide.</li>
+          </ul>
+          <p>Python’s strength is its clarity. Write code that’s easy to read — even for others.</p>
+        </section>
+
+        <!-- Try It Yourself Sandbox -->
+       <section id="try-it">
+  <h2>Try It Yourself</h2>
+  <p>Edit the code below and click "Run" to see the result:</p>
+  <p><strong>Note:</strong> You cannot run Python directly in the browser. To execute Python code, install Python from <a href="https://www.python.org/downloads/" target="_blank">python.org</a>, use an IDE like <a href="https://www.visualstudio.com/vs/community/" target="_blank">VS Code</a>, or try online tools like <a href="https://replit.com/~" target="_blank">Repl.it</a> or <a href="https://www.online-python.com/" target="_blank">Online Python Compiler</a>.</p>
+  <div class="sandbox">
+    <textarea id="code-input" spellcheck="false">// Example Python code
+print("Hello, CodeLabs!")
+
+x = 10
+y = 20
+print(f"Sum: {x + y}")</textarea>
+    <button id="run-btn">Run Code</button>
+    <div id="output"></div>
+  </div>
+</section>
+
+      </div>
+    </div>
+  </main>
+
+   <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 CodeLabs. All lessons are free. No ads. No tracking.</p>
+      <a href="https://www.facebook.com/regie.flores.31521" target="_blank" class="developer">
+      <p>Developed by Regie Flores</p>
+      </a>
+    </div>
+  </footer>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>

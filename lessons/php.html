@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PHP Lessons | CodeLabs</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <a href="/" class="logo">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z" fill="#6A1B9A"/>
+          <path d="M12 7C9.24 7 7 9.24 7 12C7 14.76 9.24 17 12 17C14.76 17 17 14.76 17 12C17 9.24 14.76 7 12 7ZM12 15C10.34 15 9 13.66 9 12C9 10.34 10.34 9 12 9C13.66 9 15 10.34 15 12C15 13.66 13.66 15 12 15Z" fill="#9C4DFF"/>
+        </svg>
+        CodeLabs
+      </a>
+      <nav class="nav">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="html.html">HTML</a></li>
+          <li><a href="css.html">CSS</a></li>
+          <li><a href="js.html">JavaScript</a></li>
+          <li><a href="python.html">Python</a></li>
+          <li><a href="java.html">Java</a></li>
+          <li><a href="php.html" class="active">PHP</a></li>
+          <li><a href="sql.html">SQL</a></li>
+          <li><a href="react.html">React</a></li>
+          <li><a href="node.html">Node.js</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="breadcrumb">
+    <div class="container">
+      <a href="/">Home</a> / <span>PHP</span>
+    </div>
+  </section>
+
+  <main class="lesson-container">
+    <div class="container">
+
+      <div class="sidebar">
+        <h3>PHP Lessons</h3>
+        <ul class="lesson-list">
+          <li><a href="#intro">Introduction to PHP</a></li>
+          <li><a href="#syntax">PHP Syntax</a></li>
+          <li><a href="#variables">Variables</a></li>
+          <li><a href="#strings">Strings</a></li>
+          <li><a href="#numbers">Numbers and Math</a></li>
+          <li><a href="#arrays">Arrays</a></li>
+          <li><a href="#conditionals">Conditionals</a></li>
+          <li><a href="#loops">Loops</a></li>
+          <li><a href="#functions">Functions</a></li>
+          <li><a href="#forms">Working with Forms</a></li>
+          <li><a href="#getpost">GET and POST Methods</a></li>
+          <li><a href="#sessions">Sessions</a></li>
+          <li><a href="#cookies">Cookies</a></li>
+          <li><a href="#mysql">Connecting to MySQL</a></li>
+          <li><a href="#pdo">PDO Database Connection</a></li>
+          <li><a href="#crud">CRUD Operations</a></li>
+          <li><a href="#security">Security Best Practices</a></li>
+          <li><a href="#summary">Summary & Best Practices</a></li>
+        </ul>
+      </div>
+
+      <div class="content">
+
+        <section id="intro">
+          <h2>Introduction to PHP</h2>
+          <p>PHP (Hypertext Preprocessor) is a server-side scripting language designed for web development.</p>
+          <p>PHP code is executed on the server and generates HTML sent to the client’s browser.</p>
+          <p>Commonly used with MySQL databases and Apache/Nginx servers.</p>
+        </section>
+
+        <section id="syntax">
+          <h2>PHP Syntax</h2>
+          <pre><code><?php
+echo "Hello, CodeLabs!";
+?></code></pre>
+          <p>All PHP code must be enclosed in <code><?php ... ?></code> tags.</p>
+          <p>Statements end with semicolon (;).</p>
+          <p>PHP files have extension <code>.php</code>.</p>
+        </section>
+
+        <section id="variables">
+          <h2>Variables</h2>
+          <pre><code>$name = "Alice";
+$age = 25;
+$isStudent = true;
+
+echo $name; // Alice
+echo $age + 1; // 26</code></pre>
+          <p>Variables start with <code>$</code>.</p>
+          <p>No need to declare type — dynamically typed.</p>
+        </section>
+
+        <section id="strings">
+          <h2>Strings</h2>
+          <pre><code>$str1 = 'Hello';         // Single quotes
+$str2 = "World";         // Double quotes - parses variables
+$str3 = "Hello $str2";   // Result: Hello World
+$str4 = 'Hello $str2';   // Result: Hello $str2
+
+echo strlen($str1);      // 5
+echo strtoupper($str1);  // HELLO</code></pre>
+          <p>Single quotes = literal text. Double quotes = interpolate variables.</p>
+        </section>
+
+        <section id="numbers">
+          <h2>Numbers and Math</h2>
+          <pre><code>$a = 10;
+$b = 3;
+
+echo $a + $b;   // 13
+echo $a % $b;   // 1 (modulo)
+echo pow($a, 2); // 100
+echo rand(1, 100); // Random number between 1–100</code></pre>
+          <p>PHP handles integers and floats automatically.</p>
+        </section>
+
+        <section id="arrays">
+          <h2>Arrays</h2>
+          <pre><code>$fruits = ["apple", "banana", "orange"];
+echo $fruits[0]; // apple
+
+$person = [
+  "name" => "Alice",
+  "age" => 25,
+  "city" => "Paris"
+];
+
+echo $person["name"]; // Alice
+
+foreach ($fruits as $fruit) {
+    echo $fruit . "<br>";
+}</code></pre>
+          <p>Indexed and associative arrays.</p>
+        </section>
+
+        <section id="conditionals">
+          <h2>Conditionals</h2>
+          <pre><code>$score = 85;
+
+if ($score >= 90) {
+    echo "Grade: A";
+} elseif ($score >= 80) {
+    echo "Grade: B";
+} else {
+    echo "Grade: C";
+}
+
+// Ternary operator
+$status = ($score >= 60) ? "Pass" : "Fail";
+echo $status;</code></pre>
+        </section>
+
+        <section id="loops">
+          <h2>Loops</h2>
+          <pre><code>// for loop
+for ($i = 0; $i < 5; $i++) {
+    echo $i . "<br>";
+}
+
+// while loop
+$i = 0;
+while ($i < 3) {
+    echo $i . "<br>";
+    $i++;
+}
+
+// foreach
+$colors = ["red", "green", "blue"];
+foreach ($colors as $color) {
+    echo $color . "<br>";
+}</code></pre>
+        </section>
+
+        <section id="functions">
+          <h2>Functions</h2>
+          <pre><code>function greet($name) {
+    return "Hello, " . $name . "!";
+}
+
+echo greet("Bob"); // Hello, Bob!
+
+// Default parameter
+function welcome($name = "Guest") {
+    return "Welcome, " . $name;
+}
+echo welcome(); // Welcome, Guest</code></pre>
+          <p>Functions are declared with <code>function</code>.</p>
+        </section>
+
+        <section id="forms">
+          <h2>Working with Forms</h2>
+          <pre><code><form method="POST" action="index.php">
+    <input type="text" name="username" placeholder="Enter name">
+    <input type="submit" value="Submit">
+</form>
+
+<?php
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $name = $_POST["username"];
+    echo "Hello, " . htmlspecialchars($name);
+}
+?></code></pre>
+          <p>Forms send data via GET or POST methods.</p>
+        </section>
+
+        <section id="getpost">
+          <h2>GET and POST Methods</h2>
+          <ul>
+            <li><code>$_GET</code> — data sent via URL (visible)</li>
+            <li><code>$_POST</code> — data sent in request body (hidden)</li>
+          </ul>
+          <pre><code>// URL: example.com/page.php?name=Alice
+echo $_GET["name"]; // Alice
+
+// POST form submission
+echo $_POST["email"]; // alice@example.com</code></pre>
+          <p>Always validate and sanitize user input.</p>
+        </section>
+
+        <section id="sessions">
+          <h2>Sessions</h2>
+          <p>Sessions store data across multiple pages.</p>
+          <pre><code><?php
+session_start();
+
+$_SESSION["user"] = "Alice";
+
+echo $_SESSION["user"]; // Alice
+
+// Destroy session
+session_destroy();
+?></code></pre>
+          <p>Use <code>session_start()</code> before any output.</p>
+        </section>
+
+        <section id="cookies">
+          <h2>Cookies</h2>
+          <p>Cookies store small data on the client’s browser.</p>
+          <pre><code><?php
+setcookie("username", "Alice", time() + 3600); // expires in 1 hour
+
+if (isset($_COOKIE["username"])) {
+    echo "Welcome back, " . $_COOKIE["username"];
+}
+?></code></pre>
+          <p>Less secure than sessions — avoid storing sensitive data.</p>
+        </section>
+
+        <section id="mysql">
+          <h2>Connecting to MySQL</h2>
+          <pre><code><?php
+$host = "localhost";
+$user = "root";
+$pass = "";
+$db = "codelabs";
+
+$conn = mysqli_connect($host, $user, $pass, $db);
+
+if (!$conn) {
+    die("Connection failed: " . mysqli_connect_error());
+}
+
+echo "Connected successfully!";
+?></code></pre>
+          <p>Use <code>mysqli</code> or <code>PDO</code> — never raw SQL.</p>
+        </section>
+
+        <section id="pdo">
+          <h2>PDO Database Connection</h2>
+          <p>PDO (PHP Data Objects) is more secure and supports multiple databases.</p>
+          <pre><code><?php
+try {
+    $pdo = new PDO("mysql:host=localhost;dbname=codelabs", "root", "");
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    echo "Connected via PDO!";
+} catch(PDOException $e) {
+    echo "Error: " . $e->getMessage();
+}
+?></code></pre>
+        </section>
+
+        <section id="crud">
+          <h2>CRUD Operations</h2>
+          <p>Create, Read, Update, Delete with prepared statements.</p>
+          <pre><code>// INSERT
+$stmt = $pdo->prepare("INSERT INTO users (name, email) VALUES (?, ?)");
+$stmt->execute(["Alice", "alice@example.com"]);
+
+// SELECT
+$stmt = $pdo->prepare("SELECT * FROM users WHERE id = ?");
+$stmt->execute([1]);
+$user = $stmt->fetch(PDO::FETCH_ASSOC);
+echo $user["name"];
+
+// UPDATE
+$stmt = $pdo->prepare("UPDATE users SET name = ? WHERE id = ?");
+$stmt->execute(["Bob", 1]);
+
+// DELETE
+$stmt = $pdo->prepare("DELETE FROM users WHERE id = ?");
+$stmt->execute([1]);</code></pre>
+          <p>Always use prepared statements to prevent SQL injection.</p>
+        </section>
+
+        <section id="security">
+          <h2>Security Best Practices</h2>
+          <ul>
+            <li>Use <code>htmlspecialchars()</code> to escape output</li>
+            <li>Use prepared statements with PDO/mysqli</li>
+            <li>Validate input with <code>filter_var()</code></li>
+            <li>Use HTTPS</li>
+            <li>Never store passwords in plain text — use <code>password_hash()</code></li>
+            <li>Set proper file permissions</li>
+          </ul>
+          <pre><code>// Hash password
+$password = "secret123";
+$hash = password_hash($password, PASSWORD_DEFAULT);
+
+// Verify password
+if (password_verify($password, $hash)) {
+    echo "Password correct!";
+}</code></pre>
+        </section>
+
+        <section id="summary">
+          <h2>Summary & Best Practices</h2>
+          <ul>
+            <li>Always use <code>htmlspecialchars()</code> when echoing user input.</li>
+            <li>Prefer PDO over mysql_* functions (deprecated).</li>
+            <li>Use environment variables for database credentials.</li>
+            <li>Keep error reporting off in production.</li>
+            <li>Use a framework (Laravel, Symfony) for larger projects.</li>
+            <li>Sanitize and validate ALL user input.</li>
+            <li>Use Composer for dependency management.</li>
+            <li>Learn MVC pattern for better code organization.</li>
+          </ul>
+          <p>PHP powers over 75% of websites — master it for backend development.</p>
+        </section>
+
+        <!-- Try It Yourself Sandbox -->
+        <section id="try-it">
+          <h2>Try It Yourself</h2>
+          <p>Edit the code below and click "Run" to see the result:</p>
+          <p><strong>Note:</strong> PHP runs on a server. To test PHP locally, install <a href="https://www.apachefriends.org/" target="_blank">XAMPP</a> or <a href="https://laravel.com/docs/installation#installing-composer" target="_blank">Laravel Valet</a>, or use an online sandbox like <a href="https://www.phptester.net/" target="_blank">PHPTester</a>.</p>
+          <div class="sandbox">
+            <textarea id="code-input" spellcheck="false"><?php
+$name = "CodeLabs User";
+$greeting = "Hello, " . $name . "!";
+
+echo "<p>" . $greeting . "</p>";
+
+// Simple counter
+$counter = 1;
+while ($counter <= 5) {
+    echo "<p>Count: " . $counter . "</p>";
+    $counter++;
+}
+?></textarea>
+            <button id="run-btn">Run Code</button>
+            <div id="output"></div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+    <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 CodeLabs. All lessons are free. No ads. No tracking.</p>
+      <a href="https://www.facebook.com/regie.flores.31521" target="_blank" class="developer">
+      <p>Developed by Regie Flores</p>
+      </a>
+    </div>
+  </footer>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HTML Lessons | CodeLabs</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <a href="/" class="logo">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z" fill="#6A1B9A"/>
+          <path d="M12 7C9.24 7 7 9.24 7 12C7 14.76 9.24 17 12 17C14.76 17 17 14.76 17 12C17 9.24 14.76 7 12 7ZM12 15C10.34 15 9 13.66 9 12C9 10.34 10.34 9 12 9C13.66 9 15 10.34 15 12C15 13.66 13.66 15 12 15Z" fill="#9C4DFF"/>
+        </svg>
+        CodeLabs
+      </a>
+      <nav class="nav">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="html.html" class="active">HTML</a></li>
+          <li><a href="css.html">CSS</a></li>
+          <li><a href="js.html">JavaScript</a></li>
+          <li><a href="python.html">Python</a></li>
+          <li><a href="java.html">Java</a></li>
+          <li><a href="php.html">PHP</a></li>
+          <li><a href="sql.html">SQL</a></li>
+          <li><a href="react.html">React</a></li>
+          <li><a href="node.html">Node.js</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="breadcrumb">
+    <div class="container">
+      <a href="/">Home</a> / <span>HTML</span>
+    </div>
+  </section>
+
+  <main class="lesson-container">
+    <div class="container">
+
+      <div class="sidebar">
+        <h3>HTML Lessons</h3>
+        <ul class="lesson-list">
+          <li><a href="#introduction">Introduction</a></li>
+          <li><a href="#elements">HTML Elements</a></li>
+          <li><a href="#attributes">HTML Attributes</a></li>
+          <li><a href="#headings">Headings</a></li>
+          <li><a href="#paragraphs">Paragraphs</a></li>
+          <li><a href="#links">Links</a></li>
+          <li><a href="#images">Images</a></li>
+          <li><a href="#lists">Lists</a></li>
+          <li><a href="#tables">Tables</a></li>
+          <li><a href="#forms">Forms</a></li>
+          <li><a href="#inputtypes">Input Types</a></li>
+          <li><a href="#semantic">Semantic Elements</a></li>
+          <li><a href="#audiovideo">Audio & Video</a></li>
+          <li><a href="#iframe">iFrames</a></li>
+          <li><a href="#meta">Meta Tags</a></li>
+          <li><a href="#doctype">Doctype Declaration</a></li>
+          <li><a href="#charset">Character Encoding</a></li>
+          <li><a href="#summary">Summary & Best Practices</a></li>
+        </ul>
+      </div>
+
+      <div class="content">
+
+        <section id="introduction">
+          <h2>Introduction to HTML</h2>
+          <p>HTML (HyperText Markup Language) is the standard markup language for creating web pages and web applications.</p>
+          <p>HTML describes the structure of a web page using markup tags. These tags tell the browser how to display the content.</p>
+          <p>Every HTML document begins with the <code> <strong> &lt;!DOCTYPE html&gt; </strong></code> declaration.</p>
+        </section>
+
+        <section id="elements">
+          <h2>HTML Elements</h2>
+          <p>An HTML element consists of a start tag, content, and an end tag:</p>
+          <pre><code>&lt;p&gt;This is a paragraph.&lt;/p&gt;</code></pre>
+          <p>Most elements have opening and closing tags. Some are empty (self-closing), like <code>&lt;br&gt;</code> or <code>&lt;img&gt;</code>.</p>
+          <p>Elements can be nested:</p>
+          <pre><code>&lt;div&gt;
+  &lt;p&gt;This is inside a div.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+        </section>
+
+        <section id="attributes">
+          <h2>HTML Attributes</h2>
+          <p>Attributes provide additional information about elements. They are always specified in the start tag.</p>
+          <p>Example: The <code>href</code> attribute defines the link destination:</p>
+          <pre><code>&lt;a href="https://codelabs.dev"&gt;Visit CodeLabs&lt;/a&gt;</code></pre>
+          <p>Common attributes: <code>id</code>, <code>class</code>, <code>style</code>, <code>src</code>, <code>alt</code>.</p>
+        </section>
+
+        <section id="headings">
+          <h2>HTML Headings</h2>
+          <p>HTML has six levels of headings: <code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code>.</p>
+          <p><code>&lt;h1&gt;</code> is the most important, <code>&lt;h6&gt;</code> is the least.</p>
+          <pre><code>&lt;h1&gt;Heading 1&lt;/h1&gt;
+&lt;h2&gt;Heading 2&lt;/h2&gt;
+&lt;h3&gt;Heading 3&lt;/h3&gt;</code></pre>
+          <p>Use headings logically — don’t skip levels (e.g., don’t go from <code>&lt;h1&gt;</code> to <code>&lt;h3&gt;</code>).</p>
+        </section>
+
+        <section id="paragraphs">
+          <h2>HTML Paragraphs</h2>
+          <p>The <code>&lt;p&gt;</code> element defines a paragraph.</p>
+          <p>Browsers automatically add some white space before and after a paragraph.</p>
+          <pre><code>&lt;p&gt;This is a paragraph.&lt;/p&gt;
+&lt;p&gt;This is another paragraph.&lt;/p&gt;</code></pre>
+        </section>
+
+        <section id="links">
+          <h2>HTML Links</h2>
+          <p>The <code>&lt;a&gt;</code> element defines a hyperlink.</p>
+          <p>The <code>href</code> attribute specifies the URL:</p>
+          <pre><code>&lt;a href="https://example.com"&gt;Visit Example&lt;/a&gt;</code></pre>
+          <p>To open in a new tab, use <code>target="_blank"</code>:</p>
+          <pre><code>&lt;a href="https://example.com" target="_blank"&gt;Open in New Tab&lt;/a&gt;</code></pre>
+        </section>
+
+        <section id="images">
+          <h2>HTML Images</h2>
+          <p>The <code>&lt;img&gt;</code> element embeds an image. It is empty — no closing tag.</p>
+          <p>Required attributes: <code>src</code> (source) and <code>alt</code> (alternative text):</p>
+          <pre><code>&lt;img src="image.jpg" alt="A beautiful landscape"&gt;</code></pre>
+          <p>Use <code>alt</code> for accessibility and SEO.</p>
+        </section>
+
+        <section id="lists">
+          <h2>HTML Lists</h2>
+          <p>There are two types of lists:</p>
+          <ul>
+            <li><strong>Unordered list</strong> (<code>&lt;ul&gt;</code>) — bullet points</li>
+            <li><strong>Ordered list</strong> (<code>&lt;ol&gt;</code>) — numbered</li>
+          </ul>
+          <pre><code>&lt;ul&gt;
+  &lt;li&gt;Coffee&lt;/li&gt;
+  &lt;li&gt;Tea&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;First item&lt;/li&gt;
+  &lt;li&gt;Second item&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+        </section>
+
+        <section id="tables">
+          <h2>HTML Tables</h2>
+          <p>Use <code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code>, and <code>&lt;td&gt;</code> to create tables.</p>
+          <pre><code>&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Name&lt;/th&gt;
+    &lt;th&gt;Age&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;John&lt;/td&gt;
+    &lt;td&gt;25&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+        </section>
+
+        <section id="forms">
+          <h2>HTML Forms</h2>
+          <p>The <code>&lt;form&gt;</code> element collects user input.</p>
+          <pre><code>&lt;form action="/submit" method="post"&gt;
+  &lt;label for="name"&gt;Name:&lt;/label&gt;
+  &lt;input type="text" id="name" name="name"&gt;
+  &lt;input type="submit" value="Submit"&gt;
+&lt;/form&gt;</code></pre>
+        </section>
+
+        <section id="inputtypes">
+          <h2>HTML Input Types</h2>
+          <p>The <code>type</code> attribute defines the input field type:</p>
+          <pre><code>&lt;input type="email" required&gt;</code></pre>
+        </section>
+
+        <section id="semantic">
+          <h2>HTML Semantic Elements</h2>
+          <ul>
+            <li><code>&lt;header&gt;</code> — introductory content</li>
+            <li><code>&lt;nav&gt;</code> — navigation links</li>
+            <li><code>&lt;main&gt;</code> — main content</li>
+            <li><code>&lt;article&gt;</code> — independent content</li>
+            <li><code>&lt;section&gt;</code> — thematic grouping</li>
+            <li><code>&lt;footer&gt;</code> — footer content</li>
+          </ul>
+        </section>
+
+        <section id="audiovideo">
+          <h2>HTML Audio & Video</h2>
+          <pre><code>&lt;audio controls&gt;
+  &lt;source src="audio.mp3" type="audio/mpeg"&gt;
+  Your browser does not support audio.
+&lt;/audio&gt;
+
+&lt;video width="400" controls&gt;
+  &lt;source src="video.mp4" type="video/mp4"&gt;
+  Your browser does not support video.
+&lt;/video&gt;</code></pre>
+        </section>
+
+        <section id="iframe">
+          <h2>iFrames</h2>
+          <pre><code>&lt;iframe src="https://example.com" width="600" height="400"&gt;&lt;/iframe&gt;</code></pre>
+        </section>
+
+        <section id="meta">
+          <h2>Meta Tags</h2>
+          <pre><code>&lt;meta charset="UTF-8"&gt;
+&lt;meta name="description" content="Learn HTML at CodeLabs"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code></pre>
+        </section>
+
+        <section id="doctype">
+          <h2>Doctype Declaration</h2>
+          <pre><code>&lt;!DOCTYPE html&gt;</code></pre>
+        </section>
+
+        <section id="charset">
+          <h2>Character Encoding</h2>
+          <pre><code>&lt;meta charset="UTF-8"&gt;</code></pre>
+        </section>
+
+        <section id="summary">
+          <h2>Summary & Best Practices</h2>
+          <ul>
+            <li>Always close your tags.</li>
+            <li>Use lowercase tags and attributes.</li>
+            <li>Indent nested elements properly.</li>
+            <li>Use semantic elements when possible.</li>
+            <li>Add <code>alt</code> to images.</li>
+            <li>Validate your code with <a href="https://validator.w3.org/" target="_blank">W3C Validator</a>.</li>
+          </ul>
+        </section>
+
+        <section id="try-it">
+          <h2>Try It Yourself</h2>
+          <div class="sandbox">
+            <textarea id="code-input" spellcheck="false">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;My First Page&lt;/title&gt;
+  &lt;meta charset="UTF-8"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello, CodeLabs!&lt;/h1&gt;
+  &lt;p&gt;This is my first HTML page.&lt;/p&gt;
+  &lt;a href="https://codelabs.dev"&gt;Visit CodeLabs&lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+            <button id="run-btn">Run Code</button>
+            <div id="output"></div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 CodeLabs. All lessons are free. No ads. No tracking.</p>
+      <a href="https://www.facebook.com/regie.flores.31521" target="_blank" class="developer">
+      <p>Developed by Regie Flores</p>
+      </a>
+    </div>
+  </footer>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>
+```

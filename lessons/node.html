@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Node.js Lessons | CodeLabs</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <a href="/" class="logo">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z" fill="#6A1B9A"/>
+          <path d="M12 7C9.24 7 7 9.24 7 12C7 14.76 9.24 17 12 17C14.76 17 17 14.76 17 12C17 9.24 14.76 7 12 7ZM12 15C10.34 15 9 13.66 9 12C9 10.34 10.34 9 12 9C13.66 9 15 10.34 15 12C15 13.66 13.66 15 12 15Z" fill="#9C4DFF"/>
+        </svg>
+        CodeLabs
+      </a>
+      <nav class="nav">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="html.html">HTML</a></li>
+          <li><a href="css.html">CSS</a></li>
+          <li><a href="js.html">JavaScript</a></li>
+          <li><a href="python.html">Python</a></li>
+          <li><a href="java.html">Java</a></li>
+          <li><a href="php.html">PHP</a></li>
+          <li><a href="sql.html">SQL</a></li>
+          <li><a href="react.html">React</a></li>
+          <li><a href="node.html" class="active">Node.js</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="breadcrumb">
+    <div class="container">
+      <a href="/">Home</a> / <span>Node.js</span>
+    </div>
+  </section>
+
+  <main class="lesson-container">
+    <div class="container">
+
+      <div class="sidebar">
+        <h3>Node.js Lessons</h3>
+        <ul class="lesson-list">
+          <li><a href="#intro">Introduction to Node.js</a></li>
+          <li><a href="#npm">npm and Package Management</a></li>
+          <li><a href="#modules">Modules (require, exports)</a></li>
+          <li><a href="#fs">File System (fs module)</a></li>
+          <li><a href="#http">HTTP Server</a></li>
+          <li><a href="#express">Express.js Framework</a></li>
+          <li><a href="#routes">Routing in Express</a></li>
+          <li><a href="#middleware">Middleware</a></li>
+          <li><a href="#rest">Building REST APIs</a></li>
+          <li><a href="#deployment">Deployment</a></li>
+        </ul>
+      </div>
+
+      <div class="content">
+
+        <section id="intro">
+          <h2>Introduction to Node.js</h2>
+          <p>Node.js is a JavaScript runtime built on Chrome's V8 engine.</p>
+          <p>It allows running JavaScript on the server — enabling full-stack JavaScript development.</p>
+          <p>Asynchronous and event-driven — ideal for I/O-heavy applications.</p>
+        </section>
+
+        <section id="npm">
+          <h2>npm and Package Management</h2>
+          <p>npm (Node Package Manager) is the largest software registry in the world.</p>
+          <pre><code># Initialize project
+npm init -y
+
+# Install package
+npm install express
+
+# Install dev dependency
+npm install --save-dev nodemon
+
+# List installed packages
+npm list</code></pre>
+          <p>Dependencies go in <code>package.json</code>.</p>
+        </section>
+
+        <section id="modules">
+          <h2>Modules (require, exports)</h2>
+          <p>Node.js uses CommonJS modules.</p>
+          <pre><code>// math.js
+function add(a, b) {
+  return a + b;
+}
+
+module.exports = { add };
+
+// main.js
+const { add } = require('./math.js');
+console.log(add(5, 3)); // 8</code></pre>
+          <p>ES Modules (<code>import/export</code>) are supported with <code>"type": "module"</code> in <code>package.json</code>.</p>
+        </section>
+
+        <section id="fs">
+          <h2>File System (fs module)</h2>
+          <pre><code>const fs = require('fs');
+
+// Read file
+fs.readFile('data.txt', 'utf8', (err, data) => {
+  if (err) throw err;
+  console.log(data);
+});
+
+// Write file
+fs.writeFile('log.txt', 'Hello', (err) => {
+  if (err) throw err;
+  console.log('Written!');
+});
+
+// Sync versions (blocking)
+const content = fs.readFileSync('data.txt', 'utf8');</code></pre>
+          <p>Use async methods to avoid blocking the event loop.</p>
+        </section>
+
+        <section id="http">
+          <h2>HTTP Server</h2>
+          <pre><code>const http = require('http');
+
+const server = http.createServer((req, res) => {
+  res.writeHead(200, {'Content-Type': 'text/plain'});
+  res.end('Hello from Node.js!');
+});
+
+server.listen(3000, () => {
+  console.log('Server running at http://localhost:3000/');
+});</code></pre>
+          <p>Low-level — good for learning, rarely used in production.</p>
+        </section>
+
+        <section id="express">
+          <h2>Express.js Framework</h2>
+          <p>Minimalist web framework for Node.js — simplifies routing and middleware.</p>
+          <pre><code>const express = require('express');
+const app = express();
+
+app.get('/', (req, res) => {
+  res.send('Hello, CodeLabs!');
+});
+
+app.listen(3000, () => {
+  console.log('Server started on port 3000');
+});</code></pre>
+          <p>Install: <code>npm install express</code></p>
+        </section>
+
+        <section id="routes">
+          <h2>Routing in Express</h2>
+          <pre><code>app.get('/users', (req, res) => { ... });
+app.post('/users', (req, res) => { ... });
+app.put('/users/:id', (req, res) => { ... });
+app.delete('/users/:id', (req, res) => { ... });
+
+// Route parameters
+app.get('/users/:id', (req, res) => {
+  const userId = req.params.id;
+  res.send(`User ID: ${userId}`);
+});</code></pre>
+        </section>
+
+        <section id="middleware">
+          <h2>Middleware</h2>
+          <p>Functions that execute during the request-response cycle.</p>
+          <pre><code>app.use(express.json()); // Parse JSON bodies
+
+app.use((req, res, next) => {
+  console.log('Time:', Date.now());
+  next(); // Pass control to next middleware
+});
+
+app.use('/api', apiRouter); // Mount router</code></pre>
+          <p>Use <code>next()</code> to pass control forward.</p>
+        </section>
+
+        <section id="rest">
+          <h2>Building REST APIs</h2>
+          <pre><code>const express = require('express');
+const app = express();
+app.use(express.json());
+
+let users = [{ id: 1, name: 'Alice' }];
+
+app.get('/api/users', (req, res) => {
+  res.json(users);
+});
+
+app.post('/api/users', (req, res) => {
+  const newUser = { id: users.length + 1, name: req.body.name };
+  users.push(newUser);
+  res.status(201).json(newUser);
+});
+
+app.listen(3000);</code></pre>
+          <p>Return appropriate HTTP status codes: 200, 201, 404, 500.</p>
+        </section>
+
+        <section id="deployment">
+          <h2>Deployment</h2>
+          <p>Deploy Node.js apps to cloud platforms:</p>
+          <ul>
+            <li><strong>Render</strong> — free tier available</li>
+            <li><strong>Heroku</strong> — easy CLI deployment</li>
+            <li><strong>Railway.app</strong> — modern alternative</li>
+            <li><strong>GitHub Actions</strong> — automate CI/CD</li>
+          </ul>
+          <pre><code># Example: Start script in package.json
+{
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  }
+}</code></pre>
+          <p>Always use environment variables for secrets: <code>process.env.PORT</code></p>
+        </section>
+
+        <!-- Try It Yourself Sandbox -->
+        <section id="try-it">
+          <h2>Try It Yourself</h2>
+          <p>Edit the code below and click "Run" to see the result:</p>
+          <p><strong>Note:</strong> Node.js runs on a server environment. Install Node.js from <a href="https://nodejs.org/" target="_blank">nodejs.org</a>, then use a terminal or IDE like <a href="https://code.visualstudio.com/" target="_blank">VS Code</a>. You can also test online at <a href="https://replit.com/~" target="_blank">Repl.it</a>.</p>
+          <div class="sandbox">
+            <textarea id="code-input" spellcheck="false">// server.js
+const http = require('http');
+
+const server = http.createServer((req, res) => {
+  res.writeHead(200, { 'Content-Type': 'text/plain' });
+  res.end('Hello from Node.js!\\n');
+});
+
+server.listen(3000, () => {
+  console.log('Server running at http://localhost:3000/');
+});</textarea>
+            <button id="run-btn">Run Code</button>
+            <div id="output"></div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+   <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 CodeLabs. All lessons are free. No ads. No tracking.</p>
+      <a href="https://www.facebook.com/regie.flores.31521" target="_blank" class="developer">
+      <p>Developed by Regie Flores</p>
+      </a>
+    </div>
+  </footer>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>

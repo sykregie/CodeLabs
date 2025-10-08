@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Java Lessons | CodeLabs</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <a href="/" class="logo">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z" fill="#6A1B9A"/>
+          <path d="M12 7C9.24 7 7 9.24 7 12C7 14.76 9.24 17 12 17C14.76 17 17 14.76 17 12C17 9.24 14.76 7 12 7ZM12 15C10.34 15 9 13.66 9 12C9 10.34 10.34 9 12 9C13.66 9 15 10.34 15 12C15 13.66 13.66 15 12 15Z" fill="#9C4DFF"/>
+        </svg>
+        CodeLabs
+      </a>
+      <nav class="nav">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="html.html">HTML</a></li>
+          <li><a href="css.html">CSS</a></li>
+          <li><a href="js.html">JavaScript</a></li>
+          <li><a href="python.html">Python</a></li>
+          <li><a href="java.html" class="active">Java</a></li>
+          <li><a href="php.html">PHP</a></li>
+          <li><a href="sql.html">SQL</a></li>
+          <li><a href="react.html">React</a></li>
+          <li><a href="node.html">Node.js</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="breadcrumb">
+    <div class="container">
+      <a href="/">Home</a> / <span>Java</span>
+    </div>
+  </section>
+
+  <main class="lesson-container">
+    <div class="container">
+
+      <div class="sidebar">
+        <h3>Java Lessons</h3>
+        <ul class="lesson-list">
+          <li><a href="#intro">Introduction to Java</a></li>
+          <li><a href="#syntax">Java Syntax</a></li>
+          <li><a href="#variables">Variables and Data Types</a></li>
+          <li><a href="#operators">Operators</a></li>
+          <li><a href="#conditionals">Conditionals (if/else)</a></li>
+          <li><a href="#loops">Loops (for, while, do-while)</a></li>
+          <li><a href="#arrays">Arrays</a></li>
+          <li><a href="#methods">Methods</a></li>
+          <li><a href="#scope">Scope and Access Modifiers</a></li>
+          <li><a href="#classes">Classes and Objects</a></li>
+          <li><a href="#constructors">Constructors</a></li>
+          <li><a href="#this">The this Keyword</a></li>
+          <li><a href="#static">Static Members</a></li>
+          <li><a href="#inheritance">Inheritance</a></li>
+          <li><a href="#super">Super Keyword</a></li>
+          <li><a href="#methodoverriding">Method Overriding</a></li>
+          <li><a href="#polymorphism">Polymorphism</a></li>
+          <li><a href="#abstraction">Abstraction and Abstract Classes</a></li>
+          <li><a href="#interfaces">Interfaces</a></li>
+          <li><a href="#encapsulation">Encapsulation</a></li>
+          <li><a href="#packages">Packages</a></li>
+          <li><a href="#import">Import Statements</a></li>
+          <li><a href="#string">String Class</a></li>
+          <li><a href="#stringbuilder">StringBuilder</a></li>
+          <li><a href="#wrapper">Wrapper Classes</a></li>
+          <li><a href="#collections">Collections Overview</a></li>
+          <li><a href="#arraylist">ArrayList</a></li>
+          <li><a href="#hashmap">HashMap</a></li>
+          <li><a href="#iterator">Iterator</a></li>
+          <li><a href="#foreach">Enhanced For Loop</a></li>
+          <li><a href="#exception">Exception Handling</a></li>
+          <li><a href="#trycatch">try-catch-finally</a></li>
+          <li><a href="#throws">throws Keyword</a></li>
+          <li><a href="#customexception">Custom Exceptions</a></li>
+          <li><a href="#multithreading">Multithreading</a></li>
+          <li><a href="#threadclass">Thread Class</a></li>
+          <li><a href="#runnable">Runnable Interface</a></li>
+          <li><a href="#synchronized">Synchronized Methods</a></li>
+          <li><a href="#lambda">Lambda Expressions</a></li>
+          <li><a href="#streamapi">Stream API</a></li>
+          <li><a href="#optional">Optional Class</a></li>
+          <li><a href="#datetime">LocalDateTime</a></li>
+          <li><a href="#files">File I/O</a></li>
+          <li><a href="#summary">Summary & Best Practices</a></li>
+        </ul>
+      </div>
+
+      <div class="content">
+
+        <section id="intro">
+          <h2>Introduction to Java</h2>
+          <p>Java is a high-level, object-oriented, platform-independent programming language developed by Sun Microsystems (now Oracle).</p>
+          <p>Java code is compiled into bytecode, which runs on the Java Virtual Machine (JVM), making it "write once, run anywhere".</p>
+        </section>
+
+        <section id="syntax">
+          <h2>Java Syntax</h2>
+          <pre><code>public class Main {
+    public static void main(String[] args) {
+        System.out.println("Hello, CodeLabs!");
+    }
+}</code></pre>
+          <p>Every Java program must have a class and a <code>main</code> method as entry point.</p>
+          <p>Files must be named after the public class (e.g., <code>Main.java</code>).</p>
+        </section>
+
+        <section id="variables">
+          <h2>Variables and Data Types</h2>
+          <pre><code>int age = 25;
+double price = 19.99;
+char grade = 'A';
+boolean isActive = true;
+String name = "Alice";</code></pre>
+          <p>Primitive types: <code>int</code>, <code>double</code>, <code>char</code>, <code>boolean</code>, etc.</p>
+          <p>Reference type: <code>String</code>, arrays, objects.</p>
+        </section>
+
+        <section id="operators">
+          <h2>Operators</h2>
+          <pre><code>int a = 10, b = 3;
+System.out.println(a + b);   // 13
+System.out.println(a == b);  // false
+System.out.println(a > b);   // true
+System.out.println(a++);     // 10 (post-increment)</code></pre>
+          <p>Includes arithmetic, relational, logical, assignment, and increment/decrement operators.</p>
+        </section>
+
+        <section id="conditionals">
+          <h2>Conditionals (if/else)</h2>
+          <pre><code>int score = 85;
+
+if (score >= 90) {
+    System.out.println("Grade: A");
+} else if (score >= 80) {
+    System.out.println("Grade: B");
+} else {
+    System.out.println("Grade: C");
+}</code></pre>
+          <p>Use curly braces even for single-line blocks for clarity.</p>
+        </section>
+
+        <section id="loops">
+          <h2>Loops (for, while, do-while)</h2>
+          <pre><code>// for loop
+for (int i = 0; i < 5; i++) {
+    System.out.println(i);
+}
+
+// while loop
+int count = 0;
+while (count < 3) {
+    System.out.println(count);
+    count++;
+}
+
+// do-while (executes at least once)
+do {
+    System.out.println("Running...");
+} while (false);</code></pre>
+        </section>
+
+        <section id="arrays">
+          <h2>Arrays</h2>
+          <pre><code>int[] numbers = {1, 2, 3, 4, 5};
+String[] names = new String[3];
+names[0] = "Alice";
+
+System.out.println(numbers.length); // 5
+System.out.println(names[0]);       // Alice</code></pre>
+          <p>Arrays have fixed size. Use <code>ArrayList</code> for dynamic sizing.</p>
+        </section>
+
+        <section id="methods">
+          <h2>Methods</h2>
+          <pre><code>public static int add(int a, int b) {
+    return a + b;
+}
+
+public static void greet() {
+    System.out.println("Hello!");
+}
+
+// Call methods
+int result = add(5, 3);
+greet();</code></pre>
+          <p>Must be inside a class. Use <code>static</code> for utility methods.</p>
+        </section>
+
+        <section id="scope">
+          <h2>Scope and Access Modifiers</h2>
+          <p>Access modifiers control visibility:</p>
+          <ul>
+            <li><code>private</code> — only within class</li>
+            <li><code>default</code> — within package</li>
+            <li><code>protected</code> — within package + subclasses</li>
+            <li><code>public</code> — everywhere</li>
+          </ul>
+          <pre><code>public class Student {
+    private String name; // encapsulated
+
+    public void setName(String name) {
+        this.name = name;
+    }
+}</code></pre>
+        </section>
+
+        <section id="classes">
+          <h2>Classes and Objects</h2>
+          <pre><code>public class Dog {
+    String name;
+
+    public void bark() {
+        System.out.println("Woof!");
+    }
+}
+
+// Create object
+Dog myDog = new Dog();
+myDog.name = "Rex";
+myDog.bark();</code></pre>
+          <p>A class is a blueprint; an object is an instance.</p>
+        </section>
+
+        <section id="constructors">
+          <h2>Constructors</h2>
+          <pre><code>public class Person {
+    String name;
+    int age;
+
+    // Constructor
+    public Person(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+}
+
+Person p = new Person("Alice", 25);</code></pre>
+          <p>Same name as class. No return type. Called when object is created.</p>
+        </section>
+
+        <section id="this">
+          <h2>The this Keyword</h2>
+          <p>Refers to the current object. Used to resolve naming conflicts.</p>
+          <pre><code>public class Student {
+    String name;
+
+    public void setName(String name) {
+        this.name = name; // 'this' refers to instance variable
+    }
+}</code></pre>
+        </section>
+
+        <section id="static">
+          <h2>Static Members</h2>
+          <pre><code>public class Counter {
+    static int count = 0; // shared among all instances
+
+    public Counter() {
+        count++;
+    }
+
+    public static void printCount() {
+        System.out.println("Total: " + count);
+    }
+}</code></pre>
+          <p>Static members belong to the class, not individual objects.</p>
+        </section>
+
+        <section id="inheritance">
+          <h2>Inheritance</h2>
+          <pre><code>class Animal {
+    void eat() {
+        System.out.println("Eating...");
+    }
+}
+
+class Dog extends Animal {
+    void bark() {
+        System.out.println("Barking...");
+    }
+}
+
+Dog d = new Dog();
+d.eat();  // Inherited
+d.bark(); // Own method</code></pre>
+          <p>Java supports single inheritance only.</p>
+        </section>
+
+        <section id="super">
+          <h2>Super Keyword</h2>
+          <pre><code>class Animal {
+    Animal() {
+        System.out.println("Animal constructor");
+    }
+}
+
+class Dog extends Animal {
+    Dog() {
+        super(); // calls parent constructor
+        System.out.println("Dog constructor");
+    }
+}</code></pre>
+          <p>Used to call parent constructor or methods.</p>
+        </section>
+
+        <section id="methodoverriding">
+          <h2>Method Overriding</h2>
+          <pre><code>class Animal {
+    void sound() {
+        System.out.println("Some sound");
+    }
+}
+
+class Dog extends Animal {
+    @Override
+    void sound() {
+        System.out.println("Woof!");
+    }
+}
+
+Animal a = new Dog();
+a.sound(); // Output: Woof!</code></pre>
+          <p>Must have same signature. Use <code>@Override</code> annotation.</p>
+        </section>
+
+        <section id="polymorphism">
+          <h2>Polymorphism</h2>
+          <p>One interface, multiple implementations.</p>
+          <pre><code>Animal a1 = new Dog();
+Animal a2 = new Cat();
+
+a1.sound(); // Woof!
+a2.sound(); // Meow!</code></pre>
+          <p>Runtime polymorphism via method overriding.</p>
+        </section>
+
+        <section id="abstraction">
+          <h2>Abstraction and Abstract Classes</h2>
+          <pre><code>abstract class Shape {
+    abstract void draw(); // no body
+
+    void info() {
+        System.out.println("This is a shape");
+    }
+}
+
+class Circle extends Shape {
+    void draw() {
+        System.out.println("Drawing a circle");
+    }
+}</code></pre>
+          <p>Abstract classes cannot be instantiated.</p>
+        </section>
+
+        <section id="interfaces">
+          <h2>Interfaces</h2>
+          <pre><code>interface Flyable {
+    void fly(); // implicitly public and abstract
+
+    default void land() {
+        System.out.println("Landing...");
+    }
+}
+
+class Bird implements Flyable {
+    public void fly() {
+        System.out.println("Flying with wings");
+    }
+}</code></pre>
+          <p>Supports multiple inheritance. All methods are public and abstract by default.</p>
+        </section>
+
+        <section id="encapsulation">
+          <h2>Encapsulation</h2>
+          <p>Hiding data using private fields and public getter/setter methods.</p>
+          <pre><code>public class BankAccount {
+    private double balance;
+
+    public double getBalance() {
+        return balance;
+    }
+
+    public void deposit(double amount) {
+        if (amount > 0) balance += amount;
+    }
+}</code></pre>
+        </section>
+
+        <section id="packages">
+          <h2>Packages</h2>
+          <p>Organize related classes into namespaces.</p>
+          <pre><code>package com.codelabs.utils;
+
+public class Logger {
+    public void log(String msg) {
+        System.out.println("[LOG] " + msg);
+    }
+}</code></pre>
+          <p>Save in folder structure matching package name: <code>com/codelabs/utils/Logger.java</code></p>
+        </section>
+
+        <section id="import">
+          <h2>Import Statements</h2>
+          <pre><code>import java.util.ArrayList;
+import java.util.Scanner;
+
+// Import all classes in package
+import java.util.*;
+
+// Use fully qualified name
+java.util.Date now = new java.util.Date();</code></pre>
+        </section>
+
+        <section id="string">
+          <h2>String Class</h2>
+          <pre><code>String s1 = "Hello";
+String s2 = new String("World");
+
+System.out.println(s1.length());       // 5
+System.out.println(s1.concat(s2));     // HelloWorld
+System.out.println(s1.equals(s2));     // false
+System.out.println(s1.equalsIgnoreCase("hello")); // true</code></pre>
+          <p>Strings are immutable in Java.</p>
+        </section>
+
+        <section id="stringbuilder">
+          <h2>StringBuilder</h2>
+          <p>Mutable sequence of characters — more efficient for frequent modifications.</p>
+          <pre><code>StringBuilder sb = new StringBuilder("Hello");
+sb.append(" World");
+sb.reverse();
+System.out.println(sb.toString()); // dlroW olleH</code></pre>
+        </section>
+
+        <section id="wrapper">
+          <h2>Wrapper Classes</h2>
+          <p>Wrap primitive types into objects: <code>Integer</code>, <code>Double</code>, etc.</p>
+          <pre><code>Integer num = 100; // autoboxing
+int value = num;     // unboxing
+
+List<Integer> list = new ArrayList<>();
+list.add(42); // automatically boxed</code></pre>
+        </section>
+
+        <section id="collections">
+          <h2>Collections Overview</h2>
+          <p>Java Collections Framework provides reusable data structures:</p>
+          <ul>
+            <li><code>List</code> — ordered, allows duplicates</li>
+            <li><code>Set</code> — unique elements</li>
+            <li><code>Map</code> — key-value pairs</li>
+          </ul>
+        </section>
+
+        <section id="arraylist">
+          <h2>ArrayList</h2>
+          <pre><code>import java.util.ArrayList;
+
+ArrayList<String> fruits = new ArrayList<>();
+fruits.add("Apple");
+fruits.add("Banana");
+fruits.remove(0);
+
+for (String fruit : fruits) {
+    System.out.println(fruit);
+}</code></pre>
+          <p>Dynamically resizable array implementation.</p>
+        </section>
+
+        <section id="hashmap">
+          <h2>HashMap</h2>
+          <pre><code>import java.util.HashMap;
+
+HashMap<String, Integer> ages = new HashMap<>();
+ages.put("Alice", 25);
+ages.put("Bob", 30);
+
+System.out.println(ages.get("Alice")); // 25
+System.out.println(ages.containsKey("Bob")); // true</code></pre>
+          <p>Stores key-value pairs with O(1) average lookup time.</p>
+        </section>
+
+        <section id="iterator">
+          <h2>Iterator</h2>
+          <pre><code>import java.util.Iterator;
+
+ArrayList<String> list = new ArrayList<>();
+list.add("A"); list.add("B");
+
+Iterator<String> it = list.iterator();
+while (it.hasNext()) {
+    System.out.println(it.next());
+}</code></pre>
+          <p>Used to traverse collections safely during iteration.</p>
+        </section>
+
+        <section id="foreach">
+          <h2>Enhanced For Loop</h2>
+          <pre><code>int[] nums = {1, 2, 3};
+
+for (int n : nums) {
+    System.out.println(n);
+}
+
+// Works with any Iterable: Arrays, Lists, Sets, etc.
+</code></pre>
+        </section>
+
+        <section id="exception">
+          <h2>Exception Handling</h2>
+          <p>Java uses exceptions to handle runtime errors.</p>
+          <ul>
+            <li><code>Checked</code> — must be handled (e.g., <code>IOException</code>)</li>
+            <li><code>Unchecked</code> — optional (e.g., <code>NullPointerException</code>)</li>
+          </ul>
+        </section>
+
+        <section id="trycatch">
+          <h2>try-catch-finally</h2>
+          <pre><code>try {
+    int result = 10 / 0;
+} catch (ArithmeticException e) {
+    System.out.println("Cannot divide by zero!");
+} finally {
+    System.out.println("This always runs.");
+}</code></pre>
+        </section>
+
+        <section id="throws">
+          <h2>throws Keyword</h2>
+          <p>Declare that a method may throw an exception.</p>
+          <pre><code>public void readFile() throws IOException {
+    FileReader file = new FileReader("data.txt");
+}</code></pre>
+          <p>Forces caller to handle or declare the exception.</p>
+        </section>
+
+        <section id="customexception">
+          <h2>Custom Exceptions</h2>
+          <pre><code>class InvalidAgeException extends Exception {
+    public InvalidAgeException(String message) {
+        super(message);
+    }
+}
+
+public class Person {
+    int age;
+
+    public void setAge(int age) throws InvalidAgeException {
+        if (age < 0) throw new InvalidAgeException("Age cannot be negative");
+        this.age = age;
+    }
+}</code></pre>
+        </section>
+
+        <section id="multithreading">
+          <h2>Multithreading</h2>
+          <p>Java supports concurrent execution of two or more threads.</p>
+          <p>Threads allow programs to perform multiple tasks simultaneously.</p>
+        </section>
+
+        <section id="threadclass">
+          <h2>Thread Class</h2>
+          <pre><code>class MyThread extends Thread {
+    public void run() {
+        System.out.println("Thread running");
+    }
+}
+
+MyThread t = new MyThread();
+t.start(); // Starts thread</code></pre>
+        </section>
+
+        <section id="runnable">
+          <h2>Runnable Interface</h2>
+          <pre><code>class MyTask implements Runnable {
+    public void run() {
+        System.out.println("Running task");
+    }
+}
+
+Thread t = new Thread(new MyTask());
+t.start();</code></pre>
+          <p>Preferred approach — avoids single inheritance limitation.</p>
+        </section>
+
+        <section id="synchronized">
+          <h2>Synchronized Methods</h2>
+          <p>Prevent multiple threads from accessing a method simultaneously.</p>
+          <pre><code>public synchronized void increment() {
+    count++;
+}</code></pre>
+          <p>Ensures thread safety for shared resources.</p>
+        </section>
+
+        <section id="lambda">
+          <h2>Lambda Expressions</h2>
+          <p>Introduced in Java 8. Enables functional programming.</p>
+          <pre><code>Runnable r = () -> System.out.println("Hello from lambda!");
+
+// Used with streams
+List<Integer> nums = Arrays.asList(1, 2, 3);
+nums.forEach(n -> System.out.println(n * 2));</code></pre>
+        </section>
+
+        <section id="streamapi">
+          <h2>Stream API</h2>
+          <p>Process sequences of elements declaratively.</p>
+          <pre><code>List<String> names = Arrays.asList("Alice", "Bob", "Charlie");
+
+names.stream()
+     .filter(n -> n.length() > 3)
+     .map(String::toUpperCase)
+     .forEach(System.out::println);
+
+// Output: ALICE, CHARLIE</code></pre>
+          <p>Chaining operations: filter → map → forEach</p>
+        </section>
+
+        <section id="optional">
+          <h2>Optional Class</h2>
+          <p>Represents a value that may or may not be present — avoids <code>null</code>.</p>
+          <pre><code>Optional<String> opt = Optional.of("Hello");
+opt.ifPresent(System.out::println);
+
+Optional<String> empty = Optional.empty();
+System.out.println(empty.orElse("Default")); // Default</code></pre>
+        </section>
+
+        <section id="datetime">
+          <h2>LocalDateTime</h2>
+          <pre><code>import java.time.LocalDateTime;
+
+LocalDateTime now = LocalDateTime.now();
+System.out.println(now); // 2025-04-05T14:30:22.123
+
+DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+System.out.println(now.format(fmt)); // 05/04/2025 14:30</code></pre>
+          <p>Modern date/time API (Java 8+) — replaces old <code>Date</code> and <code>Calendar</code>.</p>
+        </section>
+
+        <section id="files">
+          <h2>File I/O</h2>
+          <pre><code>import java.nio.file.*;
+import java.io.IOException;
+
+// Writing
+Files.write(Paths.get("file.txt"), "Hello".getBytes());
+
+// Reading
+List<String> lines = Files.readAllLines(Paths.get("file.txt"));
+for (String line : lines) {
+    System.out.println(line);
+}</code></pre>
+          <p>Use <code>java.nio.file</code> package — modern and robust.</p>
+        </section>
+
+        <section id="summary">
+          <h2>Summary & Best Practices</h2>
+          <ul>
+            <li>Always use meaningful class and method names.</li>
+            <li>Follow camelCase for variables and methods.</li>
+            <li>Use interfaces over concrete classes where possible.</li>
+            <li>Prefer composition over inheritance.</li>
+            <li>Use <code>final</code> for constants and immutable fields.</li>
+            <li>Handle exceptions appropriately — don’t ignore them.</li>
+            <li>Use <code>StringBuilder</code> for string concatenation in loops.</li>
+            <li>Use streams and lambdas for functional-style operations.</li>
+            <li>Write unit tests with JUnit.</li>
+            <li>Use version control (Git) and IDE features (IntelliJ, Eclipse).</li>
+          </ul>
+          <p>Java is powerful and verbose — write clean, maintainable code above all.</p>
+        </section>
+
+        <!-- Try It Yourself Sandbox -->
+        <section id="try-it">
+          <h2>Try It Yourself</h2>
+          <p>Edit the code below and click "Run" to see the result:</p>
+          <p><strong>Note:</strong> Java cannot be run directly in the browser. To execute Java code, you need to install the Java Development Kit (JDK) and use an IDE such as <a href="https://www.jetbrains.com/idea/" target="_blank">IntelliJ IDEA</a> or <a href="https://www.eclipse.org/" target="_blank">Eclipse</a>. Alternatively, you can test Java code online using platforms like <a href="https://replit.com/~" target="_blank">Repl.it</a> or <a href="https://www.jdoodle.com/execute-java-online/" target="_blank">JDoodle</a>.</p>
+          <div class="sandbox">
+            <textarea id="code-input" spellcheck="false">public class Main {
+    public static void main(String[] args) {
+        int sum = 0;
+        for (int i = 1; i <= 5; i++) {
+            sum += i;
+        }
+        System.out.println("Sum: " + sum);
+
+        String greeting = "Hello, CodeLabs!";
+        System.out.println(greeting.toUpperCase());
+    }
+}</textarea>
+            <button id="run-btn">Run Code</button>
+            <div id="output"></div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+    <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 CodeLabs. All lessons are free. No ads. No tracking.</p>
+      <a href="https://www.facebook.com/regie.flores.31521" target="_blank" class="developer">
+      <p>Developed by Regie Flores</p>
+      </a>
+    </div>
+  </footer>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>

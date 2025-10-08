@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>React Lessons | CodeLabs</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <a href="/" class="logo">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z" fill="#6A1B9A"/>
+          <path d="M12 7C9.24 7 7 9.24 7 12C7 14.76 9.24 17 12 17C14.76 17 17 14.76 17 12C17 9.24 14.76 7 12 7ZM12 15C10.34 15 9 13.66 9 12C9 10.34 10.34 9 12 9C13.66 9 15 10.34 15 12C15 13.66 13.66 15 12 15Z" fill="#9C4DFF"/>
+        </svg>
+        CodeLabs
+      </a>
+      <nav class="nav">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="html.html">HTML</a></li>
+          <li><a href="css.html">CSS</a></li>
+          <li><a href="js.html">JavaScript</a></li>
+          <li><a href="python.html">Python</a></li>
+          <li><a href="java.html">Java</a></li>
+          <li><a href="php.html">PHP</a></li>
+          <li><a href="sql.html">SQL</a></li>
+          <li><a href="react.html" class="active">React</a></li>
+          <li><a href="node.html">Node.js</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="breadcrumb">
+    <div class="container">
+      <a href="/">Home</a> / <span>React</span>
+    </div>
+  </section>
+
+  <main class="lesson-container">
+    <div class="container">
+
+      <div class="sidebar">
+        <h3>React Lessons</h3>
+        <ul class="lesson-list">
+          <li><a href="#intro">Introduction to React</a></li>
+          <li><a href="#components">Components</a></li>
+          <li><a href="#jsx">JSX Syntax</a></li>
+          <li><a href="#props">Props</a></li>
+          <li><a href="#state">State</a></li>
+          <li><a href="#hooks">Hooks Introduction</a></li>
+          <li><a href="#usestate">useState Hook</a></li>
+          <li><a href="#useeffect">useEffect Hook</a></li>
+          <li><a href="#conditional">Conditional Rendering</a></li>
+          <li><a href="#list">Rendering Lists</a></li>
+          <li><a href="#events">Event Handling</a></li>
+          <li><a href="#forms">Forms</a></li>
+          <li><a href="#context">Context API</a></li>
+          <li><a href="#router">React Router</a></li>
+          <li><a href="#fetch">Fetching Data with Fetch</a></li>
+          <li><a href="#deployment">Deployment</a></li>
+          <li><a href="#summary">Summary & Best Practices</a></li>
+        </ul>
+      </div>
+
+      <div class="content">
+
+        <section id="intro">
+          <h2>Introduction to React</h2>
+          <p>React is a JavaScript library for building user interfaces, maintained by Facebook (Meta).</p>
+          <p>It enables developers to create reusable UI components and manage state efficiently.</p>
+          <p>Uses a component-based architecture and virtual DOM for performance.</p>
+        </section>
+
+        <section id="components">
+          <h2>Components</h2>
+          <p>React apps are built from components — small, independent pieces of UI.</p>
+          <pre><code>function Welcome(props) {
+  return <h1>Hello, {props.name}</h1>;
+}
+
+// Or as arrow function
+const Welcome = (props) => <h1>Hello, {props.name}</h1>;</code></pre>
+          <p>Component names must start with a capital letter.</p>
+        </section>
+
+        <section id="jsx">
+          <h2>JSX Syntax</h2>
+          <p>JSX allows writing HTML-like syntax in JavaScript.</p>
+          <pre><code>const element = <h1 className="greeting">Hello, world!</h1>;
+
+// JSX is transformed to React.createElement() calls</code></pre>
+          <p>Use <code>className</code> instead of <code>class</code>.</p>
+          <p>Close all tags: <code><br /></code> or <code><br></code></p>
+        </section>
+
+        <section id="props">
+          <h2>Props</h2>
+          <p>Props are inputs to components — passed from parent to child.</p>
+          <pre><code>function Profile({ name, avatar }) {
+  return (
+    <div>
+      <img src={avatar} alt={name} />
+      <h2>{name}</h2>
+    </div>
+  );
+}
+
+// Usage
+<Profile name="Alice" avatar="alice.jpg" /></code></pre>
+          <p>Props are read-only — never modify them inside the component.</p>
+        </section>
+
+        <section id="state">
+          <h2>State</h2>
+          <p>State holds data that can change over time — triggers re-renders.</p>
+          <pre><code>function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <div>
+      <p>Count: {count}</p>
+      <button onClick={() => setCount(count + 1)}>Increment</button>
+    </div>
+  );
+}</code></pre>
+          <p>State is local to a component.</p>
+        </section>
+
+        <section id="hooks">
+          <h2>Hooks Introduction</h2>
+          <p>Hooks are functions that let you use state and lifecycle features in functional components.</p>
+          <p>Rules:</p>
+          <ul>
+            <li>Only call Hooks at the top level</li>
+            <li>Only call Hooks from React functions</li>
+          </ul>
+        </section>
+
+        <section id="usestate">
+          <h2>useState Hook</h2>
+          <pre><code>import { useState } from 'react';
+
+function Toggle() {
+  const [isVisible, setIsVisible] = useState(true);
+
+  return (
+    <div>
+      {isVisible &amp;&amp; <p>I'm visible!</p>}
+      <button onClick={() => setIsVisible(!isVisible)}>
+        Toggle
+      </button>
+    </div>
+  );
+}</code></pre>
+          <p>Return value: <code>[currentValue, setterFunction]</code></p>
+        </section>
+
+        <section id="useeffect">
+          <h2>useEffect Hook</h2>
+          <p>Performs side effects: fetching data, subscriptions, DOM manipulation.</p>
+          <pre><code>import { useEffect, useState } from 'react';
+
+function DataFetcher() {
+  const [data, setData] = useState([]);
+
+  useEffect(() => {
+    fetch('/api/data')
+      .then(res => res.json())
+      .then(setData);
+  }, []); // Empty dependency array = run once on mount
+
+  return <ul>{data.map(item => <li key={item.id}>{item.name}</li>)}</ul>;
+}</code></pre>
+          <p>Second argument: dependencies array controls when effect runs.</p>
+        </section>
+
+        <section id="conditional">
+          <h2>Conditional Rendering</h2>
+          <pre><code>function Greeting({ isLoggedIn }) {
+  if (isLoggedIn) {
+    return <h1>Welcome back!</h1>;
+  }
+  return <h1>Please sign in.</h1>;
+}
+
+// Using ternary
+{isLoggedIn ? <LogoutButton /> : <LoginButton />}
+
+// Using && operator
+{isLoggedIn &amp;&amp; <AdminPanel />}</code></pre>
+        </section>
+
+        <section id="list">
+          <h2>Rendering Lists</h2>
+          <p>Use <code>map()</code> to render arrays.</p>
+          <pre><code>const fruits = ['Apple', 'Banana', 'Orange'];
+
+function FruitList() {
+  return (
+    <ul>
+      {fruits.map((fruit, index) => (
+        <li key={index}>{fruit}</li>
+      ))}
+    </ul>
+  );
+}</code></pre>
+          <p>Always provide a unique <code>key</code> prop — use ID, not index if possible.</p>
+        </section>
+
+        <section id="events">
+          <h2>Event Handling</h2>
+          <pre><code>function Button() {
+  const handleClick = () => {
+    alert('Clicked!');
+  };
+
+  return <button onClick={handleClick}>Click me</button>;
+}</code></pre>
+          <p>Event names use camelCase: <code>onClick</code>, <code>onChange</code></p>
+          <p>Don't call function: <code>onClick={handleClick}</code> — not <code>onClick={handleClick()}</code></p>
+        </section>
+
+        <section id="forms">
+          <h2>Forms</h2>
+          <p>Use controlled components — state drives input values.</p>
+          <pre><code>function NameForm() {
+  const [name, setName] = useState('');
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    alert('Submitted: ' + name);
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <input
+        type="text"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+      />
+      <button type="submit">Submit</button>
+    </form>
+  );
+}</code></pre>
+        </section>
+
+        <section id="context">
+          <h2>Context API</h2>
+          <p>Share state globally without prop drilling.</p>
+          <pre><code>// Create context
+const ThemeContext = createContext('light');
+
+// Provider
+<ThemeContext.Provider value="dark">
+  <App />
+</ThemeContext.Provider>
+
+// Consumer in component
+const theme = useContext(ThemeContext);</code></pre>
+          <p>Use for themes, auth, language preferences.</p>
+        </section>
+
+        <section id="router">
+          <h2>React Router</h2>
+          <p>Enables navigation between views without page reload.</p>
+          <pre><code>import { BrowserRouter, Routes, Route } from 'react-router-dom';
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element=<Home /> />
+        <Route path="/about" element=<About /> />
+        <Route path="/contact" element=<Contact /> />
+      </Routes>
+    </BrowserRouter>
+  );
+}</code></pre>
+          <p>Use <code>Link</code> for navigation: <code><Link to="/about">About</Link></code></p>
+        </section>
+
+        <section id="fetch">
+          <h2>Fetching Data with Fetch</h2>
+          <pre><code>import { useState, useEffect } from 'react';
+
+function UsersList() {
+  const [users, setUsers] = useState([]);
+
+  useEffect(() => {
+    fetch('https://jsonplaceholder.typicode.com/users')
+      .then(response => response.json())
+      .then(data => setUsers(data));
+  }, []);
+
+  return (
+    <ul>
+      {users.map(user => (
+        <li key={user.id}>{user.name}</li>
+      ))}
+    </ul>
+  );
+}</code></pre>
+          <p>Consider using libraries like Axios for advanced features.</p>
+        </section>
+
+        <section id="deployment">
+          <h2>Deployment</h2>
+          <p>Build and deploy React apps easily:</p>
+          <pre><code># Build production bundle
+npm run build
+
+# Deploy to Netlify/Vercel:
+# Drag-and-drop 'build/' folder to Netlify dashboard
+
+# Or GitHub Pages:
+npx gh-pages -d build</code></pre>
+          <p>React apps are static — perfect for CDNs.</p>
+        </section>
+
+        <section id="summary">
+          <h2>Summary & Best Practices</h2>
+          <ul>
+            <li>Break UI into small, reusable components.</li>
+            <li>Use functional components with hooks — prefer over classes.</li>
+            <li>Keep state minimal and lifted up only when needed.</li>
+            <li>Use PropTypes or TypeScript for prop validation.</li>
+            <li>Always include a <code>key</code> when rendering lists.</li>
+            <li>Avoid direct DOM manipulation — let React handle it.</li>
+            <li>Use ESLint and Prettier for consistent code style.</li>
+            <li>Test components with Jest and React Testing Library.</li>
+            <li>Optimize performance with <code>React.memo()</code> and code splitting.</li>
+          </ul>
+          <p>React is the most popular frontend library — mastering it opens doors to modern web development.</p>
+        </section>
+
+        <!-- Try It Yourself Sandbox -->
+        <section id="try-it">
+          <h2>Try It Yourself</h2>
+          <p>Edit the code below and click "Run" to see the result:</p>
+          <div class="sandbox">
+            <textarea id="code-input" spellcheck="false">import React, { useState } from 'react';
+
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <div>
+      <p>Count: {count}</p>
+      <button onClick={() => setCount(count + 1)}>Increment</button>
+      <button onClick={() => setCount(count - 1)}>Decrement</button>
+    </div>
+  );
+}
+
+export default Counter;</textarea>
+            <button id="run-btn">Run Code</button>
+            <div id="output"></div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+    <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 CodeLabs. All lessons are free. No ads. No tracking.</p>
+      <a href="https://www.facebook.com/regie.flores.31521" target="_blank" class="developer">
+      <p>Developed by Regie Flores</p>
+      </a>
+    </div>
+  </footer>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>
