@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Git &amp; GitHub Lessons | CodeLabs</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <a href="../index.html" class="logo">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z" fill="#6A1B9A"/>
+          <path d="M12 7C9.24 7 7 9.24 7 12C7 14.76 9.24 17 12 17C14.76 17 17 14.76 17 12C17 9.24 14.76 7 12 7ZM12 15C10.34 15 9 13.66 9 12C9 10.34 10.34 9 12 9C13.66 9 15 10.34 15 12C15 13.66 13.66 15 12 15Z" fill="#9C4DFF"/>
+        </svg>
+        CodeLabs
+      </a>
+      <nav class="nav">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="html.html">HTML</a></li>
+          <li><a href="css.html">CSS</a></li>
+          <li><a href="js.html">JavaScript</a></li>
+          <li><a href="typescript.html">TypeScript</a></li>
+          <li><a href="python.html">Python</a></li>
+          <li><a href="java.html">Java</a></li>
+          <li><a href="cpp.html">C++</a></li>
+          <li><a href="php.html">PHP</a></li>
+          <li><a href="sql.html">SQL</a></li>
+          <li><a href="react.html">React</a></li>
+          <li><a href="node.html">Node.js</a></li>
+          <li><a href="git.html" class="active">Git</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="breadcrumb">
+    <div class="container">
+      <a href="../index.html">Home</a> / <span>Git &amp; GitHub</span>
+    </div>
+  </section>
+
+  <main class="lesson-container">
+    <div class="container">
+
+      <div class="sidebar">
+        <h3>Git &amp; GitHub Lessons</h3>
+        <ul class="lesson-list">
+          <li><a href="#intro">Introduction to Git</a></li>
+          <li><a href="#config">Initial Configuration</a></li>
+          <li><a href="#init-clone">Init &amp; Clone</a></li>
+          <li><a href="#staging">Staging &amp; Committing</a></li>
+          <li><a href="#status-log">Status, Diff &amp; Log</a></li>
+          <li><a href="#gitignore">.gitignore</a></li>
+          <li><a href="#branches">Branching</a></li>
+          <li><a href="#merging">Merging &amp; Conflicts</a></li>
+          <li><a href="#remotes">Remotes, Push &amp; Pull</a></li>
+          <li><a href="#stash">Stashing Changes</a></li>
+          <li><a href="#undo">Undoing Changes</a></li>
+          <li><a href="#rebase">Rebasing</a></li>
+          <li><a href="#tags">Tags &amp; Releases</a></li>
+          <li><a href="#pr">Pull Requests Workflow</a></li>
+          <li><a href="#summary">Summary &amp; Best Practices</a></li>
+        </ul>
+      </div>
+
+      <div class="content">
+
+        <section id="intro">
+          <h2>Introduction to Git</h2>
+          <p>Git is a distributed version control system that tracks changes in your source code over time, letting you collaborate safely with teams and roll back mistakes.</p>
+          <p>GitHub hosts Git repositories online and adds pull requests, issues, and CI/CD workflows.</p>
+        </section>
+
+        <section id="config">
+          <h2>Initial Configuration</h2>
+          <p>Set your identity once after installing Git:</p>
+          <pre><code>git config --global user.name "Regie Flores"
+git config --global user.email "you@example.com"
+git config --global init.defaultBranch main</code></pre>
+        </section>
+
+        <section id="init-clone">
+          <h2>Init &amp; Clone</h2>
+          <p>Start a new repository locally or clone an existing one from GitHub:</p>
+          <pre><code>git init
+git clone https://github.com/user/repo.git</code></pre>
+        </section>
+
+        <section id="staging">
+          <h2>Staging &amp; Committing</h2>
+          <p>Stage files with <code>git add</code>, then record a snapshot with <code>git commit</code>:</p>
+          <pre><code>git add index.html css/style.css
+git add .
+git commit -m "Add responsive navigation bar"</code></pre>
+        </section>
+
+        <section id="status-log">
+          <h2>Status, Diff &amp; Log</h2>
+          <p>Inspect modified files, line-by-line changes, and commit history:</p>
+          <pre><code>git status
+git diff
+git log --oneline --graph --decorate</code></pre>
+        </section>
+
+        <section id="gitignore">
+          <h2>.gitignore</h2>
+          <p>Create a <code>.gitignore</code> file to keep dependencies, build artifacts, and secrets out of Git:</p>
+          <pre><code>node_modules/
+.env
+dist/
+*.log
+.DS_Store</code></pre>
+        </section>
+
+        <section id="branches">
+          <h2>Branching</h2>
+          <p>Use branches to develop features in isolation without affecting <code>main</code>:</p>
+          <pre><code>git switch -c feature/dark-mode
+git branch
+git switch main</code></pre>
+        </section>
+
+        <section id="merging">
+          <h2>Merging &amp; Conflicts</h2>
+          <p>Combine a feature branch back into <code>main</code>:</p>
+          <pre><code>git switch main
+git merge feature/dark-mode</code></pre>
+          <p>If Git reports a merge conflict, edit the marked files (<code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> / <code>=======</code> / <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>), then run <code>git add</code> and <code>git commit</code>.</p>
+        </section>
+
+        <section id="remotes">
+          <h2>Remotes, Push &amp; Pull</h2>
+          <p>Sync your local commits with GitHub:</p>
+          <pre><code>git remote add origin https://github.com/user/repo.git
+git push -u origin main
+git pull origin main</code></pre>
+        </section>
+
+        <section id="stash">
+          <h2>Stashing Changes</h2>
+          <p>Temporarily shelve uncommitted work when you need to switch branches quickly:</p>
+          <pre><code>git stash push -m "WIP navbar"
+git stash list
+git stash pop</code></pre>
+        </section>
+
+        <section id="undo">
+          <h2>Undoing Changes</h2>
+          <p>Safely discard local edits or revert a pushed commit:</p>
+          <pre><code># Discard unstaged edits in a file
+git restore index.html
+
+# Unstage a file
+git restore --staged index.html
+
+# Safely undo a public commit with a new commit
+git revert abc1234</code></pre>
+        </section>
+
+        <section id="rebase">
+          <h2>Rebasing</h2>
+          <p>Reapply your feature branch commits cleanly on top of the latest <code>main</code>:</p>
+          <pre><code>git switch feature/login
+git rebase main</code></pre>
+          <p>Avoid rebasing commits that have already been pushed to shared branches.</p>
+        </section>
+
+        <section id="tags">
+          <h2>Tags &amp; Releases</h2>
+          <p>Mark release versions with annotated tags:</p>
+          <pre><code>git tag -a v1.0.0 -m "First stable release"
+git push origin v1.0.0</code></pre>
+        </section>
+
+        <section id="pr">
+          <h2>Pull Requests Workflow</h2>
+          <ol>
+            <li>Create a branch from <code>main</code>.</li>
+            <li>Make small, focused commits and push the branch.</li>
+            <li>Open a Pull Request on GitHub for review.</li>
+            <li>Address feedback, merge, and delete the branch.</li>
+          </ol>
+        </section>
+
+        <section id="summary">
+          <h2>Summary &amp; Best Practices</h2>
+          <ul>
+            <li>Write clear, imperative commit messages (e.g., <em>"Fix mobile navbar overlap"</em>).</li>
+            <li>Commit early and keep commits focused on a single logical change.</li>
+            <li>Never commit passwords, API keys, or <code>.env</code> files.</li>
+            <li>Pull latest changes from <code>main</code> frequently to avoid big conflicts.</li>
+          </ul>
+        </section>
+
+        <section id="try-it">
+          <h2>Try It Yourself</h2>
+          <div class="sandbox">
+            <textarea id="code-input" spellcheck="false">git status
+git add index.html
+git commit -m "Initial commit"
+git push origin main</textarea>
+            <button id="run-btn">Run Code</button>
+            <div id="output"></div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 CodeLabs. All lessons are free. No ads. No tracking.</p>
+      <a href="https://regieflores.cv" target="_blank" rel="noopener noreferrer" class="developer">
+        <p>Developed by Regie Flores</p>
+      </a>
+    </div>
+  </footer>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>

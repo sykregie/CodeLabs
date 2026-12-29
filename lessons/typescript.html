@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TypeScript Lessons | CodeLabs</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <a href="../index.html" class="logo">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z" fill="#6A1B9A"/>
+          <path d="M12 7C9.24 7 7 9.24 7 12C7 14.76 9.24 17 12 17C14.76 17 17 14.76 17 12C17 9.24 14.76 7 12 7ZM12 15C10.34 15 9 13.66 9 12C9 10.34 10.34 9 12 9C13.66 9 15 10.34 15 12C15 13.66 13.66 15 12 15Z" fill="#9C4DFF"/>
+        </svg>
+        CodeLabs
+      </a>
+      <nav class="nav">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="html.html">HTML</a></li>
+          <li><a href="css.html">CSS</a></li>
+          <li><a href="js.html">JavaScript</a></li>
+          <li><a href="typescript.html" class="active">TypeScript</a></li>
+          <li><a href="python.html">Python</a></li>
+          <li><a href="java.html">Java</a></li>
+          <li><a href="cpp.html">C++</a></li>
+          <li><a href="php.html">PHP</a></li>
+          <li><a href="sql.html">SQL</a></li>
+          <li><a href="react.html">React</a></li>
+          <li><a href="node.html">Node.js</a></li>
+          <li><a href="git.html">Git</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="breadcrumb">
+    <div class="container">
+      <a href="../index.html">Home</a> / <span>TypeScript</span>
+    </div>
+  </section>
+
+  <main class="lesson-container">
+    <div class="container">
+
+      <div class="sidebar">
+        <h3>TypeScript Lessons</h3>
+        <ul class="lesson-list">
+          <li><a href="#intro">Introduction to TypeScript</a></li>
+          <li><a href="#setup">Setup &amp; tsconfig.json</a></li>
+          <li><a href="#primitives">Primitive Types</a></li>
+          <li><a href="#arrays-tuples">Arrays &amp; Tuples</a></li>
+          <li><a href="#interfaces">Interfaces</a></li>
+          <li><a href="#type-aliases">Type Aliases</a></li>
+          <li><a href="#unions">Union &amp; Intersection Types</a></li>
+          <li><a href="#functions">Typed Functions</a></li>
+          <li><a href="#enums">Enums &amp; Literal Types</a></li>
+          <li><a href="#generics">Generics</a></li>
+          <li><a href="#narrowing">Type Narrowing</a></li>
+          <li><a href="#classes">Classes &amp; Access Modifiers</a></li>
+          <li><a href="#utility">Utility Types</a></li>
+          <li><a href="#async">Async &amp; Promises</a></li>
+          <li><a href="#dom">DOM Typing</a></li>
+          <li><a href="#summary">Summary &amp; Best Practices</a></li>
+        </ul>
+      </div>
+
+      <div class="content">
+
+        <section id="intro">
+          <h2>Introduction to TypeScript</h2>
+          <p>TypeScript is a strongly typed superset of JavaScript developed by Microsoft. It compiles down to plain JavaScript and catches type errors at compile time before your code ever runs.</p>
+          <pre><code>const greeting: string = "Hello, TypeScript!";
+const year: number = 2026;
+console.log(greeting, year);</code></pre>
+        </section>
+
+        <section id="setup">
+          <h2>Setup &amp; tsconfig.json</h2>
+          <p>Install TypeScript via npm and initialize a configuration file:</p>
+          <pre><code>npm install -D typescript
+npx tsc --init
+npx tsc</code></pre>
+          <p>Enable <code>"strict": true</code> in <code>tsconfig.json</code> for the strongest type safety.</p>
+        </section>
+
+        <section id="primitives">
+          <h2>Primitive Types</h2>
+          <p>TypeScript supports all JavaScript primitives plus <code>any</code>, <code>unknown</code>, <code>void</code>, and <code>never</code>.</p>
+          <pre><code>let username: string = "Regie";
+let score: number = 98;
+let isActive: boolean = true;
+let data: unknown = "safe alternative to any";</code></pre>
+        </section>
+
+        <section id="arrays-tuples">
+          <h2>Arrays &amp; Tuples</h2>
+          <p>Arrays hold elements of one type; tuples have a fixed length and fixed types per position.</p>
+          <pre><code>const skills: string[] = ["HTML", "CSS", "TypeScript"];
+const scores: Array&lt;number&gt; = [90, 95, 100];
+
+// Tuple: [id, name]
+const userTuple: [number, string] = [1, "Alice"];</code></pre>
+        </section>
+
+        <section id="interfaces">
+          <h2>Interfaces</h2>
+          <p>Interfaces define the shape of an object and support optional (<code>?</code>) and <code>readonly</code> properties.</p>
+          <pre><code>interface User {
+  readonly id: number;
+  name: string;
+  email?: string;
+}
+
+const dev: User = { id: 1, name: "Regie" };</code></pre>
+        </section>
+
+        <section id="type-aliases">
+          <h2>Type Aliases</h2>
+          <p>Use <code>type</code> to name object shapes, unions, primitives, or function signatures.</p>
+          <pre><code>type ID = string | number;
+type Point = { x: number; y: number };
+
+const origin: Point = { x: 0, y: 0 };</code></pre>
+        </section>
+
+        <section id="unions">
+          <h2>Union &amp; Intersection Types</h2>
+          <p>Unions (<code>|</code>) allow one of several types; intersections (<code>&amp;</code>) combine multiple types into one.</p>
+          <pre><code>type Status = "loading" | "success" | "error";
+
+type HasName = { name: string };
+type HasAge = { age: number };
+type Person = HasName &amp; HasAge;</code></pre>
+        </section>
+
+        <section id="functions">
+          <h2>Typed Functions</h2>
+          <p>Type parameters, default values, optional parameters, and return types:</p>
+          <pre><code>function add(a: number, b: number = 0): number {
+  return a + b;
+}
+
+const logMessage = (msg: string): void =&gt; {
+  console.log(msg);
+};</code></pre>
+        </section>
+
+        <section id="enums">
+          <h2>Enums &amp; Literal Types</h2>
+          <p>String literal unions are lightweight and preferred in modern TypeScript, while enums group named constants.</p>
+          <pre><code>enum Role {
+  Admin = "ADMIN",
+  Editor = "EDITOR",
+  Viewer = "VIEWER"
+}
+
+type Theme = "light" | "dark";
+const currentTheme: Theme = "dark";</code></pre>
+        </section>
+
+        <section id="generics">
+          <h2>Generics</h2>
+          <p>Generics let you write reusable, type-safe functions and data structures that work with any type.</p>
+          <pre><code>function identity&lt;T&gt;(value: T): T {
+  return value;
+}
+
+const num = identity&lt;number&gt;(42);
+const str = identity("CodeLabs");</code></pre>
+        </section>
+
+        <section id="narrowing">
+          <h2>Type Narrowing</h2>
+          <p>TypeScript narrows union types automatically using <code>typeof</code>, <code>in</code>, <code>instanceof</code>, or custom type guards.</p>
+          <pre><code>function formatId(id: string | number): string {
+  if (typeof id === "string") {
+    return id.toUpperCase();
+  }
+  return id.toFixed(0);
+}</code></pre>
+        </section>
+
+        <section id="classes">
+          <h2>Classes &amp; Access Modifiers</h2>
+          <p>Control visibility with <code>public</code>, <code>private</code>, <code>protected</code>, and parameter properties.</p>
+          <pre><code>class Developer {
+  constructor(
+    public name: string,
+    private salary: number
+  ) {}
+
+  describe(): string {
+    return `${this.name} builds web apps.`;
+  }
+}</code></pre>
+        </section>
+
+        <section id="utility">
+          <h2>Utility Types</h2>
+          <p>Built-in helpers transform existing types without repetition:</p>
+          <ul>
+            <li><code>Partial&lt;T&gt;</code> — makes all properties optional</li>
+            <li><code>Required&lt;T&gt;</code> — makes all properties required</li>
+            <li><code>Pick&lt;T, K&gt;</code> — selects specific properties</li>
+            <li><code>Omit&lt;T, K&gt;</code> — removes specific properties</li>
+            <li><code>Record&lt;K, V&gt;</code> — constructs a key-value map type</li>
+          </ul>
+          <pre><code>type UserPreview = Pick&lt;User, "id" | "name"&gt;;
+type UserUpdate = Partial&lt;User&gt;;</code></pre>
+        </section>
+
+        <section id="async">
+          <h2>Async &amp; Promises</h2>
+          <p>Async functions return a <code>Promise&lt;T&gt;</code> representing the resolved value type.</p>
+          <pre><code>async function fetchUser(id: number): Promise&lt;User&gt; {
+  const res = await fetch(`/api/users/${id}`);
+  return res.json();
+}</code></pre>
+        </section>
+
+        <section id="dom">
+          <h2>DOM Typing</h2>
+          <p>Always check for <code>null</code> and narrow DOM element types when querying the document.</p>
+          <pre><code>const input = document.querySelector&lt;HTMLInputElement&gt;("#email");
+if (input) {
+  console.log(input.value);
+}</code></pre>
+        </section>
+
+        <section id="summary">
+          <h2>Summary &amp; Best Practices</h2>
+          <ul>
+            <li>Enable <code>strict</code> mode in <code>tsconfig.json</code>.</li>
+            <li>Prefer <code>unknown</code> over <code>any</code> when a type is uncertain.</li>
+            <li>Let TypeScript infer obvious local variable types.</li>
+            <li>Use discriminated unions and utility types to keep models clean.</li>
+          </ul>
+        </section>
+
+        <section id="try-it">
+          <h2>Try It Yourself</h2>
+          <div class="sandbox">
+            <textarea id="code-input" spellcheck="false">interface Developer {
+  name: string;
+  role: string;
+}
+
+function greet(dev: Developer): string {
+  return `Hello, ${dev.name} (${dev.role})!`;
+}
+
+const user: Developer = { name: "Regie", role: "Developer" };
+console.log(greet(user));</textarea>
+            <button id="run-btn">Run Code</button>
+            <div id="output"></div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 CodeLabs. All lessons are free. No ads. No tracking.</p>
+      <a href="https://regieflores.cv" target="_blank" rel="noopener noreferrer" class="developer">
+        <p>Developed by Regie Flores</p>
+      </a>
+    </div>
+  </footer>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>

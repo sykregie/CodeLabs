@@ -12,7 +12,7 @@
 
   <header class="header">
     <div class="container">
-      <a href="/" class="logo">
+      <a href="../index.html" class="logo">
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z" fill="#6A1B9A"/>
           <path d="M12 7C9.24 7 7 9.24 7 12C7 14.76 9.24 17 12 17C14.76 17 17 14.76 17 12C17 9.24 14.76 7 12 7ZM12 15C10.34 15 9 13.66 9 12C9 10.34 10.34 9 12 9C13.66 9 15 10.34 15 12C15 13.66 13.66 15 12 15Z" fill="#9C4DFF"/>
@@ -21,16 +21,19 @@
       </a>
       <nav class="nav">
         <ul>
-          <li><a href="/">Home</a></li>
+          <li><a href="../index.html">Home</a></li>
           <li><a href="html.html">HTML</a></li>
           <li><a href="css.html">CSS</a></li>
           <li><a href="js.html">JavaScript</a></li>
+          <li><a href="typescript.html">TypeScript</a></li>
           <li><a href="python.html">Python</a></li>
           <li><a href="java.html">Java</a></li>
+          <li><a href="cpp.html">C++</a></li>
           <li><a href="php.html">PHP</a></li>
           <li><a href="sql.html" class="active">SQL</a></li>
           <li><a href="react.html">React</a></li>
           <li><a href="node.html">Node.js</a></li>
+          <li><a href="git.html">Git</a></li>
         </ul>
       </nav>
     </div>
@@ -38,7 +41,7 @@
 
   <section class="breadcrumb">
     <div class="container">
-      <a href="/">Home</a> / <span>SQL</span>
+      <a href="../index.html">Home</a> / <span>SQL</span>
     </div>
   </section>
 
@@ -77,6 +80,11 @@
           <li><a href="#indexes">Indexes</a></li>
           <li><a href="#transactions">Transactions</a></li>
           <li><a href="#views">Views</a></li>
+          <li><a href="#case-statements">CASE Statements</a></li>
+          <li><a href="#ctes">Common Table Expressions (CTEs)</a></li>
+          <li><a href="#window-functions">Window Functions</a></li>
+          <li><a href="#triggers">Stored Procedures & Triggers</a></li>
+          <li><a href="#query-optimization">Query Optimization</a></li>
           <li><a href="#summary">Summary & Best Practices</a></li>
         </ul>
       </div>
@@ -381,6 +389,51 @@ SELECT id, name, email FROM users WHERE status = 'active';
 SELECT * FROM active_users;</code></pre>
         </section>
 
+
+        <section id="case-statements">
+          <h2>CASE Statements</h2>
+          <p>Use <code>CASE</code> for conditional logic directly inside SQL queries:</p>
+          <pre><code>SELECT name, score,
+  CASE
+    WHEN score &gt;= 90 THEN 'A'
+    WHEN score &gt;= 80 THEN 'B'
+    ELSE 'C'
+  END AS grade
+FROM students;</code></pre>
+        </section>
+
+        <section id="ctes">
+          <h2>Common Table Expressions (CTEs)</h2>
+          <p>CTEs (<code>WITH</code> clauses) break complex queries into readable, reusable temporary result sets:</p>
+          <pre><code>WITH active_users AS (
+  SELECT id, name FROM users WHERE active = 1
+)
+SELECT * FROM active_users ORDER BY name;</code></pre>
+        </section>
+
+        <section id="window-functions">
+          <h2>Window Functions</h2>
+          <p>Window functions compute rankings and running totals across rows without collapsing them like <code>GROUP BY</code>:</p>
+          <pre><code>SELECT name, department, salary,
+  RANK() OVER (PARTITION BY department ORDER BY salary DESC) AS dept_rank
+FROM employees;</code></pre>
+        </section>
+
+        <section id="triggers">
+          <h2>Stored Procedures & Triggers</h2>
+          <p>Triggers automatically run SQL logic when rows are inserted, updated, or deleted:</p>
+          <pre><code>CREATE TRIGGER log_new_user
+AFTER INSERT ON users
+FOR EACH ROW
+INSERT INTO audit_log(user_id, action) VALUES (NEW.id, 'CREATED');</code></pre>
+        </section>
+
+        <section id="query-optimization">
+          <h2>Query Optimization</h2>
+          <p>Use <code>EXPLAIN</code> to inspect execution plans, avoid <code>SELECT *</code> on large tables, and index columns frequently used in <code>WHERE</code> and <code>JOIN</code> clauses.</p>
+          <pre><code>EXPLAIN SELECT id, email FROM users WHERE email = 'alice@example.com';</code></pre>
+        </section>
+
         <section id="summary">
           <h2>Summary & Best Practices</h2>
           <ul>
@@ -429,7 +482,7 @@ SELECT name, price FROM products WHERE price > 500 ORDER BY price DESC;</textare
    <footer class="footer">
     <div class="container">
       <p>&copy; 2025 CodeLabs. All lessons are free. No ads. No tracking.</p>
-      <a href="https://www.facebook.com/regie.flores.31521" target="_blank" class="developer">
+      <a href="https://regieflores.cv" target="_blank" rel="noopener noreferrer" class="developer">
       <p>Developed by Regie Flores</p>
       </a>
     </div>

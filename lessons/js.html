@@ -12,7 +12,7 @@
 
   <header class="header">
     <div class="container">
-      <a href="/" class="logo">
+      <a href="../index.html" class="logo">
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z" fill="#6A1B9A"/>
           <path d="M12 7C9.24 7 7 9.24 7 12C7 14.76 9.24 17 12 17C14.76 17 17 14.76 17 12C17 9.24 14.76 7 12 7ZM12 15C10.34 15 9 13.66 9 12C9 10.34 10.34 9 12 9C13.66 9 15 10.34 15 12C15 13.66 13.66 15 12 15Z" fill="#9C4DFF"/>
@@ -21,16 +21,19 @@
       </a>
       <nav class="nav">
         <ul>
-          <li><a href="/">Home</a></li>
+          <li><a href="../index.html">Home</a></li>
           <li><a href="html.html">HTML</a></li>
           <li><a href="css.html">CSS</a></li>
           <li><a href="js.html" class="active">JavaScript</a></li>
+          <li><a href="typescript.html">TypeScript</a></li>
           <li><a href="python.html">Python</a></li>
           <li><a href="java.html">Java</a></li>
+          <li><a href="cpp.html">C++</a></li>
           <li><a href="php.html">PHP</a></li>
           <li><a href="sql.html">SQL</a></li>
           <li><a href="react.html">React</a></li>
           <li><a href="node.html">Node.js</a></li>
+          <li><a href="git.html">Git</a></li>
         </ul>
       </nav>
     </div>
@@ -38,7 +41,7 @@
 
   <section class="breadcrumb">
     <div class="container">
-      <a href="/">Home</a> / <span>JavaScript</span>
+      <a href="../index.html">Home</a> / <span>JavaScript</span>
     </div>
   </section>
 
@@ -97,6 +100,11 @@
           <li><a href="#hoisting">Hoisting Deep Dive</a></li>
           <li><a href="#prototype">Prototypes</a></li>
           <li><a href="#iife">IIFE (Immediately Invoked Function Expression)</a></li>
+          <li><a href="#optional-chaining">Optional Chaining & Nullish Coalescing</a></li>
+          <li><a href="#set-map">Set & Map</a></li>
+          <li><a href="#event-delegation">Event Delegation</a></li>
+          <li><a href="#debounce-throttle">Debounce & Throttle</a></li>
+          <li><a href="#intersection-observer">IntersectionObserver API</a></li>
           <li><a href="#summary">Summary & Best Practices</a></li>
         </ul>
       </div>
@@ -626,6 +634,60 @@ console.log(myDog.bark()); // Woof!</code></pre>
           <p>Creates a private scope — useful for avoiding global pollution.</p>
         </section>
 
+
+        <section id="optional-chaining">
+          <h2>Optional Chaining & Nullish Coalescing</h2>
+          <p>Safely read deeply nested properties with <code>?.</code> and provide fallbacks only for <code>null</code> or <code>undefined</code> with <code>??</code>.</p>
+          <pre><code>const city = user?.address?.city ?? "Unknown";
+const count = response.count ?? 0;</code></pre>
+        </section>
+
+        <section id="set-map">
+          <h2>Set & Map</h2>
+          <p><code>Set</code> stores unique values; <code>Map</code> stores key-value pairs where keys can be any type.</p>
+          <pre><code>const uniqueTags = new Set(["js", "css", "js"]); // {"js", "css"}
+
+const roles = new Map();
+roles.set("alice", "admin");
+console.log(roles.get("alice")); // "admin"</code></pre>
+        </section>
+
+        <section id="event-delegation">
+          <h2>Event Delegation</h2>
+          <p>Attach a single event listener to a parent element to handle clicks on many child items—even ones added dynamically.</p>
+          <pre><code>document.querySelector(".todo-list").addEventListener("click", (e) =&gt; {
+  if (e.target.matches("button.delete")) {
+    e.target.closest("li").remove();
+  }
+});</code></pre>
+        </section>
+
+        <section id="debounce-throttle">
+          <h2>Debounce & Throttle</h2>
+          <p>Debouncing delays execution until the user pauses (great for search inputs), reducing unnecessary work.</p>
+          <pre><code>function debounce(fn, delay = 300) {
+  let timer;
+  return (...args) =&gt; {
+    clearTimeout(timer);
+    timer = setTimeout(() =&gt; fn(...args), delay);
+  };
+}</code></pre>
+        </section>
+
+        <section id="intersection-observer">
+          <h2>IntersectionObserver API</h2>
+          <p>Efficiently detect when elements enter or leave the viewport for lazy-loading images or scroll animations.</p>
+          <pre><code>const observer = new IntersectionObserver((entries) =&gt; {
+  entries.forEach((entry) =&gt; {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+    }
+  });
+});
+
+observer.observe(document.querySelector(".hero"));</code></pre>
+        </section>
+
         <section id="summary">
           <h2>Summary & Best Practices</h2>
           <ul>
@@ -671,7 +733,7 @@ console.log(greet("Developer"));</textarea>
     <footer class="footer">
     <div class="container">
       <p>&copy; 2025 CodeLabs. All lessons are free. No ads. No tracking.</p>
-      <a href="https://www.facebook.com/regie.flores.31521" target="_blank" class="developer">
+      <a href="https://regieflores.cv" target="_blank" rel="noopener noreferrer" class="developer">
       <p>Developed by Regie Flores</p>
       </a>
     </div>

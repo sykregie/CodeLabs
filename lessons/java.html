@@ -12,7 +12,7 @@
 
   <header class="header">
     <div class="container">
-      <a href="/" class="logo">
+      <a href="../index.html" class="logo">
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z" fill="#6A1B9A"/>
           <path d="M12 7C9.24 7 7 9.24 7 12C7 14.76 9.24 17 12 17C14.76 17 17 14.76 17 12C17 9.24 14.76 7 12 7ZM12 15C10.34 15 9 13.66 9 12C9 10.34 10.34 9 12 9C13.66 9 15 10.34 15 12C15 13.66 13.66 15 12 15Z" fill="#9C4DFF"/>
@@ -21,16 +21,19 @@
       </a>
       <nav class="nav">
         <ul>
-          <li><a href="/">Home</a></li>
+          <li><a href="../index.html">Home</a></li>
           <li><a href="html.html">HTML</a></li>
           <li><a href="css.html">CSS</a></li>
           <li><a href="js.html">JavaScript</a></li>
+          <li><a href="typescript.html">TypeScript</a></li>
           <li><a href="python.html">Python</a></li>
           <li><a href="java.html" class="active">Java</a></li>
+          <li><a href="cpp.html">C++</a></li>
           <li><a href="php.html">PHP</a></li>
           <li><a href="sql.html">SQL</a></li>
           <li><a href="react.html">React</a></li>
           <li><a href="node.html">Node.js</a></li>
+          <li><a href="git.html">Git</a></li>
         </ul>
       </nav>
     </div>
@@ -38,7 +41,7 @@
 
   <section class="breadcrumb">
     <div class="container">
-      <a href="/">Home</a> / <span>Java</span>
+      <a href="../index.html">Home</a> / <span>Java</span>
     </div>
   </section>
 
@@ -91,6 +94,10 @@
           <li><a href="#optional">Optional Class</a></li>
           <li><a href="#datetime">LocalDateTime</a></li>
           <li><a href="#files">File I/O</a></li>
+          <li><a href="#generics">Generics</a></li>
+          <li><a href="#records">Records (Java 16+)</a></li>
+          <li><a href="#switch-expressions">Modern Switch Expressions</a></li>
+          <li><a href="#junit">Unit Testing with JUnit</a></li>
           <li><a href="#summary">Summary & Best Practices</a></li>
         </ul>
       </div>
@@ -665,6 +672,51 @@ for (String line : lines) {
           <p>Use <code>java.nio.file</code> package — modern and robust.</p>
         </section>
 
+
+        <section id="generics">
+          <h2>Generics</h2>
+          <p>Generics enable type-safe classes and methods without duplicating code or unsafe casting.</p>
+          <pre><code>public class Box&lt;T&gt; {
+    private T value;
+    public Box(T value) { this.value = value; }
+    public T get() { return value; }
+}
+
+Box&lt;String&gt; box = new Box&lt;&gt;("CodeLabs");</code></pre>
+        </section>
+
+        <section id="records">
+          <h2>Records (Java 16+)</h2>
+          <p>Records provide a concise syntax for immutable data carriers, automatically generating constructors, getters, <code>equals()</code>, and <code>toString()</code>.</p>
+          <pre><code>public record User(int id, String name) {}
+
+User u = new User(1, "Alice");
+System.out.println(u.name());</code></pre>
+        </section>
+
+        <section id="switch-expressions">
+          <h2>Modern Switch Expressions</h2>
+          <p>Arrow-syntax switch expressions return values cleanly without accidental fall-through bugs.</p>
+          <pre><code>String type = switch (day) {
+    case "SAT", "SUN" -&gt; "Weekend";
+    default -&gt; "Weekday";
+};</code></pre>
+        </section>
+
+        <section id="junit">
+          <h2>Unit Testing with JUnit</h2>
+          <p>Write automated tests to verify your Java methods behave as expected.</p>
+          <pre><code>import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.Test;
+
+class MathTest {
+    @Test
+    void addsNumbers() {
+        assertEquals(5, 2 + 3);
+    }
+}</code></pre>
+        </section>
+
         <section id="summary">
           <h2>Summary & Best Practices</h2>
           <ul>
@@ -712,7 +764,7 @@ for (String line : lines) {
     <footer class="footer">
     <div class="container">
       <p>&copy; 2025 CodeLabs. All lessons are free. No ads. No tracking.</p>
-      <a href="https://www.facebook.com/regie.flores.31521" target="_blank" class="developer">
+      <a href="https://regieflores.cv" target="_blank" rel="noopener noreferrer" class="developer">
       <p>Developed by Regie Flores</p>
       </a>
     </div>

@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,7 +12,7 @@
 
   <header class="header">
     <div class="container">
-      <a href="/" class="logo">
+      <a href="../index.html" class="logo">
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z" fill="#6A1B9A"/>
           <path d="M12 7C9.24 7 7 9.24 7 12C7 14.76 9.24 17 12 17C14.76 17 17 14.76 17 12C17 9.24 14.76 7 12 7ZM12 15C10.34 15 9 13.66 9 12C9 10.34 10.34 9 12 9C13.66 9 15 10.34 15 12C15 13.66 13.66 15 12 15Z" fill="#9C4DFF"/>
@@ -22,16 +21,19 @@
       </a>
       <nav class="nav">
         <ul>
-          <li><a href="/">Home</a></li>
+          <li><a href="../index.html">Home</a></li>
           <li><a href="html.html" class="active">HTML</a></li>
           <li><a href="css.html">CSS</a></li>
           <li><a href="js.html">JavaScript</a></li>
+          <li><a href="typescript.html">TypeScript</a></li>
           <li><a href="python.html">Python</a></li>
           <li><a href="java.html">Java</a></li>
+          <li><a href="cpp.html">C++</a></li>
           <li><a href="php.html">PHP</a></li>
           <li><a href="sql.html">SQL</a></li>
           <li><a href="react.html">React</a></li>
           <li><a href="node.html">Node.js</a></li>
+          <li><a href="git.html">Git</a></li>
         </ul>
       </nav>
     </div>
@@ -39,7 +41,7 @@
 
   <section class="breadcrumb">
     <div class="container">
-      <a href="/">Home</a> / <span>HTML</span>
+      <a href="../index.html">Home</a> / <span>HTML</span>
     </div>
   </section>
 
@@ -66,6 +68,11 @@
           <li><a href="#meta">Meta Tags</a></li>
           <li><a href="#doctype">Doctype Declaration</a></li>
           <li><a href="#charset">Character Encoding</a></li>
+          <li><a href="#accessibility">Accessibility & ARIA</a></li>
+          <li><a href="#svg-canvas">SVG & Canvas</a></li>
+          <li><a href="#data-attributes">Data Attributes</a></li>
+          <li><a href="#dialog-details">Dialog & Details</a></li>
+          <li><a href="#seo-opengraph">SEO & Open Graph</a></li>
           <li><a href="#summary">Summary & Best Practices</a></li>
         </ul>
       </div>
@@ -229,6 +236,51 @@
           <pre><code>&lt;meta charset="UTF-8"&gt;</code></pre>
         </section>
 
+
+        <section id="accessibility">
+          <h2>Accessibility & ARIA</h2>
+          <p>Accessible HTML ensures everyone, including screen-reader and keyboard users, can navigate your site.</p>
+          <ul>
+            <li>Use semantic landmarks (<code>&lt;main&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;header&gt;</code>, <code>&lt;footer&gt;</code>).</li>
+            <li>Always pair form inputs with <code>&lt;label for="..."&gt;</code>.</li>
+            <li>Add <code>aria-label</code> or <code>aria-expanded</code> for icon-only buttons and interactive widgets.</li>
+          </ul>
+          <pre><code>&lt;button type="button" aria-label="Close modal" aria-expanded="false"&gt;
+  &amp;times;
+&lt;/button&gt;</code></pre>
+        </section>
+
+        <section id="svg-canvas">
+          <h2>SVG & Canvas</h2>
+          <p>Use <code>&lt;svg&gt;</code> for crisp, scalable vector graphics and icons, and <code>&lt;canvas&gt;</code> for pixel-based 2D/3D drawing with JavaScript.</p>
+          <pre><code>&lt;svg width="100" height="100" viewBox="0 0 100 100"&gt;
+  &lt;circle cx="50" cy="50" r="40" fill="#9C4DFF" /&gt;
+&lt;/svg&gt;</code></pre>
+        </section>
+
+        <section id="data-attributes">
+          <h2>Data Attributes</h2>
+          <p>Custom <code>data-*</code> attributes let you store extra metadata directly on HTML elements and read it via <code>element.dataset</code> in JavaScript.</p>
+          <pre><code>&lt;button data-user-id="42" data-role="admin"&gt;View Profile&lt;/button&gt;</code></pre>
+        </section>
+
+        <section id="dialog-details">
+          <h2>Dialog & Details</h2>
+          <p>Native HTML provides interactive disclosure widgets (<code>&lt;details&gt;</code>) and modals (<code>&lt;dialog&gt;</code>) without external libraries.</p>
+          <pre><code>&lt;details&gt;
+  &lt;summary&gt;What is CodeLabs?&lt;/summary&gt;
+  &lt;p&gt;A free, ad-free platform to learn programming.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+        </section>
+
+        <section id="seo-opengraph">
+          <h2>SEO & Open Graph</h2>
+          <p>Open Graph meta tags control how your page previews look when shared on social media and chat apps.</p>
+          <pre><code>&lt;meta property="og:title" content="CodeLabs Tutorials" /&gt;
+&lt;meta property="og:description" content="Learn web development for free." /&gt;
+&lt;meta property="og:type" content="website" /&gt;</code></pre>
+        </section>
+
         <section id="summary">
           <h2>Summary & Best Practices</h2>
           <ul>
@@ -268,7 +320,7 @@
   <footer class="footer">
     <div class="container">
       <p>&copy; 2025 CodeLabs. All lessons are free. No ads. No tracking.</p>
-      <a href="https://www.facebook.com/regie.flores.31521" target="_blank" class="developer">
+      <a href="https://regieflores.cv" target="_blank" rel="noopener noreferrer" class="developer">
       <p>Developed by Regie Flores</p>
       </a>
     </div>
@@ -277,4 +329,3 @@
   <script src="../js/script.js"></script>
 </body>
 </html>
-```

@@ -12,7 +12,7 @@
 
   <header class="header">
     <div class="container">
-      <a href="/" class="logo">
+      <a href="../index.html" class="logo">
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z" fill="#6A1B9A"/>
           <path d="M12 7C9.24 7 7 9.24 7 12C7 14.76 9.24 17 12 17C14.76 17 17 14.76 17 12C17 9.24 14.76 7 12 7ZM12 15C10.34 15 9 13.66 9 12C9 10.34 10.34 9 12 9C13.66 9 15 10.34 15 12C15 13.66 13.66 15 12 15Z" fill="#9C4DFF"/>
@@ -21,16 +21,19 @@
       </a>
       <nav class="nav">
         <ul>
-          <li><a href="/">Home</a></li>
+          <li><a href="../index.html">Home</a></li>
           <li><a href="html.html">HTML</a></li>
           <li><a href="css.html" class="active">CSS</a></li>
           <li><a href="js.html">JavaScript</a></li>
+          <li><a href="typescript.html">TypeScript</a></li>
           <li><a href="python.html">Python</a></li>
           <li><a href="java.html">Java</a></li>
+          <li><a href="cpp.html">C++</a></li>
           <li><a href="php.html">PHP</a></li>
           <li><a href="sql.html">SQL</a></li>
           <li><a href="react.html">React</a></li>
           <li><a href="node.html">Node.js</a></li>
+          <li><a href="git.html">Git</a></li>
         </ul>
       </nav>
     </div>
@@ -38,7 +41,7 @@
 
   <section class="breadcrumb">
     <div class="container">
-      <a href="/">Home</a> / <span>CSS</span>
+      <a href="../index.html">Home</a> / <span>CSS</span>
     </div>
   </section>
 
@@ -64,6 +67,11 @@
           <li><a href="#responsive">Responsive Design</a></li>
           <li><a href="#animations">CSS Animations</a></li>
           <li><a href="#transitions">Transitions</a></li>
+          <li><a href="#variables">CSS Variables</a></li>
+          <li><a href="#pseudos">Pseudo-classes & Pseudo-elements</a></li>
+          <li><a href="#clamp-calc">calc(), min(), max() & clamp()</a></li>
+          <li><a href="#dark-mode">Dark Mode Media Query</a></li>
+          <li><a href="#container-queries">Container Queries</a></li>
         </ul>
       </div>
 
@@ -249,6 +257,72 @@ button:hover {
         </section>
 
         <!-- Try It Yourself Sandbox -->
+
+        <section id="variables">
+          <h2>CSS Variables</h2>
+          <p>CSS Custom Properties (variables) let you define reusable theme tokens and update them dynamically.</p>
+          <pre><code>:root {
+  --primary: #6A1B9A;
+  --radius: 12px;
+}
+
+.card {
+  border-color: var(--primary);
+  border-radius: var(--radius);
+}</code></pre>
+        </section>
+
+        <section id="pseudos">
+          <h2>Pseudo-classes & Pseudo-elements</h2>
+          <p>Pseudo-classes target element states (<code>:hover</code>, <code>:focus-visible</code>, <code>:nth-child()</code>), while pseudo-elements style specific parts (<code>::before</code>, <code>::after</code>).</p>
+          <pre><code>li:nth-child(odd) {
+  background: #f9f6ff;
+}
+
+.badge::before {
+  content: "★ ";
+  color: #9C4DFF;
+}</code></pre>
+        </section>
+
+        <section id="clamp-calc">
+          <h2>calc(), min(), max() & clamp()</h2>
+          <p>CSS math functions create fluid responsive typography and spacing without dozens of media queries.</p>
+          <pre><code>h1 {
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+}
+
+.panel {
+  width: min(92%, 1100px);
+}</code></pre>
+        </section>
+
+        <section id="dark-mode">
+          <h2>Dark Mode Media Query</h2>
+          <p>Automatically adapt your color palette to the user's system theme with <code>prefers-color-scheme</code>.</p>
+          <pre><code>@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121212;
+    --text: #F5F5F5;
+  }
+}</code></pre>
+        </section>
+
+        <section id="container-queries">
+          <h2>Container Queries</h2>
+          <p>Container queries let components respond to their parent container's width instead of the entire viewport.</p>
+          <pre><code>.card-wrapper {
+  container-type: inline-size;
+}
+
+@container (min-width: 450px) {
+  .card {
+    display: flex;
+    gap: 1.5rem;
+  }
+}</code></pre>
+        </section>
+
         <section id="try-it">
           <h2>Try It Yourself</h2>
           <p>Edit the code below and click "Run" to see the result:</p>
@@ -298,7 +372,7 @@ button:hover {
     <footer class="footer">
     <div class="container">
       <p>&copy; 2025 CodeLabs. All lessons are free. No ads. No tracking.</p>
-      <a href="https://www.facebook.com/regie.flores.31521" target="_blank" class="developer">
+      <a href="https://regieflores.cv" target="_blank" rel="noopener noreferrer" class="developer">
       <p>Developed by Regie Flores</p>
       </a>
     </div>

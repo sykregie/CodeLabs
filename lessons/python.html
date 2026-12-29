@@ -12,7 +12,7 @@
 
   <header class="header">
     <div class="container">
-      <a href="/" class="logo">
+      <a href="../index.html" class="logo">
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z" fill="#6A1B9A"/>
           <path d="M12 7C9.24 7 7 9.24 7 12C7 14.76 9.24 17 12 17C14.76 17 17 14.76 17 12C17 9.24 14.76 7 12 7ZM12 15C10.34 15 9 13.66 9 12C9 10.34 10.34 9 12 9C13.66 9 15 10.34 15 12C15 13.66 13.66 15 12 15Z" fill="#9C4DFF"/>
@@ -21,16 +21,19 @@
       </a>
       <nav class="nav">
         <ul>
-          <li><a href="/">Home</a></li>
+          <li><a href="../index.html">Home</a></li>
           <li><a href="html.html">HTML</a></li>
           <li><a href="css.html">CSS</a></li>
           <li><a href="js.html">JavaScript</a></li>
+          <li><a href="typescript.html">TypeScript</a></li>
           <li><a href="python.html" class="active">Python</a></li>
           <li><a href="java.html">Java</a></li>
+          <li><a href="cpp.html">C++</a></li>
           <li><a href="php.html">PHP</a></li>
           <li><a href="sql.html">SQL</a></li>
           <li><a href="react.html">React</a></li>
           <li><a href="node.html">Node.js</a></li>
+          <li><a href="git.html">Git</a></li>
         </ul>
       </nav>
     </div>
@@ -38,7 +41,7 @@
 
   <section class="breadcrumb">
     <div class="container">
-      <a href="/">Home</a> / <span>Python</span>
+      <a href="../index.html">Home</a> / <span>Python</span>
     </div>
   </section>
 
@@ -77,6 +80,11 @@
           <li><a href="#decorators">Decorators</a></li>
           <li><a href="#generators">Generators</a></li>
           <li><a href="#listcomps">List Comprehensions</a></li>
+          <li><a href="#venv-pip">Virtual Environments & pip</a></li>
+          <li><a href="#type-hints">Type Hints</a></li>
+          <li><a href="#context-managers">Context Managers (with)</a></li>
+          <li><a href="#asyncio">Asyncio Basics</a></li>
+          <li><a href="#json-apis">Working with JSON & APIs</a></li>
           <li><a href="#summary">Summary & Best Practices</a></li>
         </ul>
       </div>
@@ -457,6 +465,56 @@ evens = [x for x in range(10) if x % 2 == 0]
 print(evens)    # [0, 2, 4, 6, 8]</code></pre>
         </section>
 
+
+        <section id="venv-pip">
+          <h2>Virtual Environments & pip</h2>
+          <p>Isolate project dependencies using Python's built-in <code>venv</code> module:</p>
+          <pre><code>python3 -m venv .venv
+source .venv/bin/activate
+pip install requests
+pip freeze &gt; requirements.txt</code></pre>
+        </section>
+
+        <section id="type-hints">
+          <h2>Type Hints</h2>
+          <p>Type annotations improve readability and let tools like <code>mypy</code> catch bugs early.</p>
+          <pre><code>def calculate_total(prices: list[float], tax: float = 0.1) -&gt; float:
+    return sum(prices) * (1 + tax)</code></pre>
+        </section>
+
+        <section id="context-managers">
+          <h2>Context Managers (with)</h2>
+          <p>The <code>with</code> statement guarantees resources like files or database connections are cleaned up automatically.</p>
+          <pre><code>with open("notes.txt", "r", encoding="utf-8") as f:
+    content = f.read()</code></pre>
+        </section>
+
+        <section id="asyncio">
+          <h2>Asyncio Basics</h2>
+          <p>Use <code>async</code> and <code>await</code> for concurrent I/O-bound tasks like network requests.</p>
+          <pre><code>import asyncio
+
+async def fetch_task(name):
+    await asyncio.sleep(1)
+    return f"{name} done"
+
+async def main():
+    results = await asyncio.gather(fetch_task("A"), fetch_task("B"))
+    print(results)
+
+asyncio.run(main())</code></pre>
+        </section>
+
+        <section id="json-apis">
+          <h2>Working with JSON & APIs</h2>
+          <p>Convert between Python dictionaries and JSON strings using the built-in <code>json</code> module.</p>
+          <pre><code>import json
+
+payload = {"course": "Python", "free": True}
+text = json.dumps(payload)
+parsed = json.loads(text)</code></pre>
+        </section>
+
         <section id="summary">
           <h2>Summary & Best Practices</h2>
           <ul>
@@ -496,7 +554,7 @@ print(f"Sum: {x + y}")</textarea>
    <footer class="footer">
     <div class="container">
       <p>&copy; 2025 CodeLabs. All lessons are free. No ads. No tracking.</p>
-      <a href="https://www.facebook.com/regie.flores.31521" target="_blank" class="developer">
+      <a href="https://regieflores.cv" target="_blank" rel="noopener noreferrer" class="developer">
       <p>Developed by Regie Flores</p>
       </a>
     </div>

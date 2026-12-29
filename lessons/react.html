@@ -12,7 +12,7 @@
 
   <header class="header">
     <div class="container">
-      <a href="/" class="logo">
+      <a href="../index.html" class="logo">
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z" fill="#6A1B9A"/>
           <path d="M12 7C9.24 7 7 9.24 7 12C7 14.76 9.24 17 12 17C14.76 17 17 14.76 17 12C17 9.24 14.76 7 12 7ZM12 15C10.34 15 9 13.66 9 12C9 10.34 10.34 9 12 9C13.66 9 15 10.34 15 12C15 13.66 13.66 15 12 15Z" fill="#9C4DFF"/>
@@ -21,16 +21,19 @@
       </a>
       <nav class="nav">
         <ul>
-          <li><a href="/">Home</a></li>
+          <li><a href="../index.html">Home</a></li>
           <li><a href="html.html">HTML</a></li>
           <li><a href="css.html">CSS</a></li>
           <li><a href="js.html">JavaScript</a></li>
+          <li><a href="typescript.html">TypeScript</a></li>
           <li><a href="python.html">Python</a></li>
           <li><a href="java.html">Java</a></li>
+          <li><a href="cpp.html">C++</a></li>
           <li><a href="php.html">PHP</a></li>
           <li><a href="sql.html">SQL</a></li>
           <li><a href="react.html" class="active">React</a></li>
           <li><a href="node.html">Node.js</a></li>
+          <li><a href="git.html">Git</a></li>
         </ul>
       </nav>
     </div>
@@ -38,7 +41,7 @@
 
   <section class="breadcrumb">
     <div class="container">
-      <a href="/">Home</a> / <span>React</span>
+      <a href="../index.html">Home</a> / <span>React</span>
     </div>
   </section>
 
@@ -64,6 +67,11 @@
           <li><a href="#router">React Router</a></li>
           <li><a href="#fetch">Fetching Data with Fetch</a></li>
           <li><a href="#deployment">Deployment</a></li>
+          <li><a href="#useref">useRef Hook</a></li>
+          <li><a href="#usememo-callback">useMemo & useCallback</a></li>
+          <li><a href="#custom-hooks">Custom Hooks</a></li>
+          <li><a href="#error-boundaries">Error Boundaries</a></li>
+          <li><a href="#performance">Performance Optimization</a></li>
           <li><a href="#summary">Summary & Best Practices</a></li>
         </ul>
       </div>
@@ -323,6 +331,58 @@ npx gh-pages -d build</code></pre>
           <p>React apps are static — perfect for CDNs.</p>
         </section>
 
+
+        <section id="useref">
+          <h2>useRef Hook</h2>
+          <p><code>useRef</code> stores a mutable value across renders without triggering re-renders, and lets you access DOM nodes directly.</p>
+          <pre><code>import { useRef } from 'react';
+
+function FocusInput() {
+  const inputRef = useRef(null);
+  return (
+    &lt;&gt;
+      &lt;input ref={inputRef} /&gt;
+      &lt;button onClick={() =&gt; inputRef.current.focus()}&gt;Focus&lt;/button&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+        </section>
+
+        <section id="usememo-callback">
+          <h2>useMemo & useCallback</h2>
+          <p>Memoize expensive calculations with <code>useMemo</code> and stabilize callback references with <code>useCallback</code>.</p>
+          <pre><code>const sortedItems = useMemo(() =&gt; {
+  return [...items].sort((a, b) =&gt; a.price - b.price);
+}, [items]);</code></pre>
+        </section>
+
+        <section id="custom-hooks">
+          <h2>Custom Hooks</h2>
+          <p>Extract reusable stateful logic into custom hooks prefixed with <code>use</code>:</p>
+          <pre><code>function useToggle(initial = false) {
+  const [value, setValue] = useState(initial);
+  const toggle = () =&gt; setValue(v =&gt; !v);
+  return [value, toggle];
+}</code></pre>
+        </section>
+
+        <section id="error-boundaries">
+          <h2>Error Boundaries</h2>
+          <p>Error Boundaries catch JavaScript errors anywhere in their child component tree and display a fallback UI instead of crashing the entire app.</p>
+          <pre><code>&lt;ErrorBoundary fallback={&lt;p&gt;Something went wrong.&lt;/p&gt;}&gt;
+  &lt;Dashboard /&gt;
+&lt;/ErrorBoundary&gt;</code></pre>
+        </section>
+
+        <section id="performance">
+          <h2>Performance Optimization</h2>
+          <ul>
+            <li>Code-split routes with <code>React.lazy()</code> and <code>&lt;Suspense&gt;</code>.</li>
+            <li>Keep state as close as possible to where it is used.</li>
+            <li>Always use stable, unique <code>key</code> props in lists.</li>
+          </ul>
+        </section>
+
         <section id="summary">
           <h2>Summary & Best Practices</h2>
           <ul>
@@ -371,7 +431,7 @@ export default Counter;</textarea>
     <footer class="footer">
     <div class="container">
       <p>&copy; 2025 CodeLabs. All lessons are free. No ads. No tracking.</p>
-      <a href="https://www.facebook.com/regie.flores.31521" target="_blank" class="developer">
+      <a href="https://regieflores.cv" target="_blank" rel="noopener noreferrer" class="developer">
       <p>Developed by Regie Flores</p>
       </a>
     </div>

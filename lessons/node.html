@@ -12,7 +12,7 @@
 
   <header class="header">
     <div class="container">
-      <a href="/" class="logo">
+      <a href="../index.html" class="logo">
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z" fill="#6A1B9A"/>
           <path d="M12 7C9.24 7 7 9.24 7 12C7 14.76 9.24 17 12 17C14.76 17 17 14.76 17 12C17 9.24 14.76 7 12 7ZM12 15C10.34 15 9 13.66 9 12C9 10.34 10.34 9 12 9C13.66 9 15 10.34 15 12C15 13.66 13.66 15 12 15Z" fill="#9C4DFF"/>
@@ -21,16 +21,19 @@
       </a>
       <nav class="nav">
         <ul>
-          <li><a href="/">Home</a></li>
+          <li><a href="../index.html">Home</a></li>
           <li><a href="html.html">HTML</a></li>
           <li><a href="css.html">CSS</a></li>
           <li><a href="js.html">JavaScript</a></li>
+          <li><a href="typescript.html">TypeScript</a></li>
           <li><a href="python.html">Python</a></li>
           <li><a href="java.html">Java</a></li>
+          <li><a href="cpp.html">C++</a></li>
           <li><a href="php.html">PHP</a></li>
           <li><a href="sql.html">SQL</a></li>
           <li><a href="react.html">React</a></li>
           <li><a href="node.html" class="active">Node.js</a></li>
+          <li><a href="git.html">Git</a></li>
         </ul>
       </nav>
     </div>
@@ -38,7 +41,7 @@
 
   <section class="breadcrumb">
     <div class="container">
-      <a href="/">Home</a> / <span>Node.js</span>
+      <a href="../index.html">Home</a> / <span>Node.js</span>
     </div>
   </section>
 
@@ -58,6 +61,12 @@
           <li><a href="#middleware">Middleware</a></li>
           <li><a href="#rest">Building REST APIs</a></li>
           <li><a href="#deployment">Deployment</a></li>
+          <li><a href="#env-vars">Environment Variables (.env)</a></li>
+          <li><a href="#async-node">Async/Await & File Promises</a></li>
+          <li><a href="#jwt-auth">Authentication with JWT</a></li>
+          <li><a href="#databases">Database Integration</a></li>
+          <li><a href="#error-middleware">Error-Handling Middleware</a></li>
+          <li><a href="#websockets">WebSockets Basics</a></li>
         </ul>
       </div>
 
@@ -225,6 +234,63 @@ app.listen(3000);</code></pre>
         </section>
 
         <!-- Try It Yourself Sandbox -->
+
+        <section id="env-vars">
+          <h2>Environment Variables (.env)</h2>
+          <p>Keep secrets like API keys and database URLs out of source code using environment variables:</p>
+          <pre><code>// Load .env (Node 20.6+ supports --env-file=.env)
+const port = process.env.PORT || 3000;
+const dbUrl = process.env.DATABASE_URL;</code></pre>
+        </section>
+
+        <section id="async-node">
+          <h2>Async/Await & File Promises</h2>
+          <p>Use <code>fs/promises</code> with <code>async/await</code> for clean, non-blocking I/O:</p>
+          <pre><code>import { readFile } from 'node:fs/promises';
+
+const data = await readFile('config.json', 'utf8');
+console.log(JSON.parse(data));</code></pre>
+        </section>
+
+        <section id="jwt-auth">
+          <h2>Authentication with JWT</h2>
+          <p>JSON Web Tokens (JWT) allow stateless authentication for REST APIs:</p>
+          <pre><code>import jwt from 'jsonwebtoken';
+
+const token = jwt.sign({ userId: 1 }, process.env.JWT_SECRET, {
+  expiresIn: '7d'
+});</code></pre>
+        </section>
+
+        <section id="databases">
+          <h2>Database Integration</h2>
+          <p>Connect Node.js to PostgreSQL, MySQL, or MongoDB using drivers or ORMs like Prisma and Mongoose:</p>
+          <pre><code>app.get('/api/users', async (req, res) =&gt; {
+  const users = await db.query('SELECT id, name FROM users');
+  res.json(users.rows);
+});</code></pre>
+        </section>
+
+        <section id="error-middleware">
+          <h2>Error-Handling Middleware</h2>
+          <p>Centralize Express error handling with a 4-argument middleware function:</p>
+          <pre><code>app.use((err, req, res, next) =&gt; {
+  console.error(err.stack);
+  res.status(500).json({ error: 'Internal Server Error' });
+});</code></pre>
+        </section>
+
+        <section id="websockets">
+          <h2>WebSockets Basics</h2>
+          <p>WebSockets enable real-time bidirectional communication for chat apps, live notifications, and dashboards:</p>
+          <pre><code>import { WebSocketServer } from 'ws';
+
+const wss = new WebSocketServer({ port: 8080 });
+wss.on('connection', (ws) =&gt; {
+  ws.send('Connected to CodeLabs WebSocket!');
+});</code></pre>
+        </section>
+
         <section id="try-it">
           <h2>Try It Yourself</h2>
           <p>Edit the code below and click "Run" to see the result:</p>
@@ -253,7 +319,7 @@ server.listen(3000, () => {
    <footer class="footer">
     <div class="container">
       <p>&copy; 2025 CodeLabs. All lessons are free. No ads. No tracking.</p>
-      <a href="https://www.facebook.com/regie.flores.31521" target="_blank" class="developer">
+      <a href="https://regieflores.cv" target="_blank" rel="noopener noreferrer" class="developer">
       <p>Developed by Regie Flores</p>
       </a>
     </div>
